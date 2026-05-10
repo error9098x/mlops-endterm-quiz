@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>19 — Insurance H/L Risk Pooling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>19. Insurance with Adverse Selection — High vs Low Risk</h1>
+    <p class="nav">P3·Q31–32</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>The set-up</h3>
+    <span class="formula">50 LOW-risk people:  expected medical cost $500;  WTP for insurance $800
+50 HIGH-risk people: expected medical cost $1200; WTP for insurance $1500
+Insurer cannot distinguish types.</span>
+
+    <h3>The decision rule for each consumer</h3>
+    <p>Buy insurance iff WTP ≥ price. Low-risk buys iff price ≤ 800; high-risk buys iff price ≤ 1500.</p>
+
+    <h3>Pool composition by price band</h3>
+    <ul>
+      <li><strong>Price ≤ 800:</strong> both types buy. Insurer's average cost = (500+1200)/2 = $850. Loss if price &lt; $850.</li>
+      <li><strong>800 &lt; Price ≤ 1500:</strong> only high-risk. Insurer's average cost = $1200.</li>
+      <li><strong>Price &gt; 1500:</strong> nobody buys.</li>
+    </ul>
+
+    <div class="callout"><strong>This is the classic adverse-selection unravelling:</strong> raising the price drives out the low-risk first, leaving a riskier (and thus costlier) pool, possibly forcing yet higher prices.</div>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> There are 50 low-risk people in a town and 50 high-risk people. A low-risk person has an average of $500 in medical expenses each year and is willing to pay $800 for medical insurance (this person is risk averse). A high-risk person has an average of $1,200 in medical expenses each year and is willing to pay $1,500 for medical insurance. Insurance companies are unable to differentiate who is high-risk and who is low-risk.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Insurance priced at $1,000</span>
+      <span class="paper">P3·Q31 (6406531250146)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext"><strong>If the insurance provider offered medical insurance at a price of $1,000</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Everyone will enroll for the insurance irrespective of the type</li>
+      <li class="correct"><span class="letter">B.</span> The provider will lose money</li>
+      <li><span class="letter">C.</span> Both [Everyone will enroll for the insurance irrespective of the type] &amp; [the provider will lose money]</li>
+      <li><span class="letter">D.</span> None</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">At $1,000, low-risk WTP $800 &lt; $1,000 ⇒ they don't buy. High-risk WTP $1,500 ≥ $1,000 ⇒ they buy. Pool = 50 high-risk only.</div>
+        <div class="step">Revenue = 50·1000 = $50,000. Expected payout = 50·1200 = $60,000. Loss = −$10,000.</div>
+        <div class="opt-analysis wrong"><strong>A — False:</strong> only high-risk enroll, not everyone.</div>
+        <div class="opt-analysis right"><strong>B — True:</strong> insurer loses $10,000 in expectation.</div>
+        <div class="opt-analysis wrong"><strong>C — False:</strong> requires A, which is false.</div>
+        <div class="answer-final">✅ B — The provider will lose money</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Insurance priced at $1,300</span>
+      <span class="paper">P3·Q32 (6406531250147)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext"><strong>If the insurance company offered medical insurance at a price of $1,300</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> low-risk people would not be insured</li>
+      <li><span class="letter">B.</span> Total surplus will be $10000 if the price is $1300</li>
+      <li class="correct"><span class="letter">C.</span> Both [low-risk people would not be insured] &amp; [Total surplus will be $10000 if the price is $1300]</li>
+      <li><span class="letter">D.</span> None</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">At $1,300: low-risk (WTP 800) don't buy → A is TRUE.</div>
+        <div class="step">High-risk (WTP 1500) buy. 50 enrolled.</div>
+        <div class="step">Consumer surplus (high-risk) = 50·(1500 − 1300) = $10,000. (Provider surplus is separate: 50·(1300 − 1200) = $5,000.) Under the platform's convention "total surplus = consumer surplus" gives $10,000 → B is TRUE.</div>
+        <div class="answer-final">✅ C — Both A and B</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

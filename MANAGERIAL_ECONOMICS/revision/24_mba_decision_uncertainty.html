@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>24 — MBA Decision Under Uncertainty</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>24. MBA Decision Under Uncertainty (Expected Value)</h1>
+    <p class="nav">P4·Q38–39</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Decision under risk-neutral expected value</h3>
+    <p>Compute the expected payoff of each alternative across the states of the world, choose the higher one. Three labour-market states, with probabilities p (strong), 0.5 (average), 0.5 − p (weak):</p>
+
+    <span class="formula">Income value with MBA      :   strong=32, avg=16, weak=12
+Income value without MBA   :   strong=12, avg= 8, weak= 4
+Cost of MBA (incl. forgone income during studies) = 10</span>
+
+    <h3>Expected values</h3>
+    <span class="formula">E[MBA payoff] = 32·p + 16·0.5 + 12·(0.5 − p) − 10
+              = 20p + 4
+
+E[no MBA]     = 12·p +  8·0.5 +  4·(0.5 − p)
+              = 8p + 6</span>
+
+    <h3>Threshold for MBA being worthwhile</h3>
+    <span class="formula">MBA preferred ⇔ 20p + 4 ≥ 8p + 6 ⇔ 12p ≥ 2 ⇔ p ≥ 1/6
+                ⇒ Skip the MBA when p ≤ 1/6.</span>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> Imagine that you have been working after college and now face the decision of whether or not to get an MBA at a prestigious institution. The cost of getting the MBA is 10. (Again, you can decide on the denomination, but rest assured that this sum includes the income lost over the course of the two years you will be studying!) Your future value is your stream of income, which depends on the strength of the labor market for the next decade. If the labor market is strong then your income value from having an MBA is 32, while your income value from your current status is 12. If the labor market is average then your income value from having an MBA is 16, while your income value from your current status is 8. If the labor market is weak then your income value from having an MBA is 12, while your income value from your current status is 4. Further assume that the probability of a strong labor market is p, of an average labor market is 0.5 and of a weak labor market is 0.5 − p.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: When NOT to get MBA</span>
+      <span class="paper">P4·Q38 (6406531433913)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext"><strong>For which values of p will you decide not to get an MBA?</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> p ≥ 1/4</li>
+      <li><span class="letter">B.</span> p ≥ 1/6</li>
+      <li><span class="letter">C.</span> p ≤ 1/4</li>
+      <li class="correct"><span class="letter">D.</span> p ≤ 1/6</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">From E[MBA] − E[no MBA] = (20p + 4) − (8p + 6) = 12p − 2.</div>
+        <div class="step">Don't take MBA when this is ≤ 0 ⇒ p ≤ 1/6.</div>
+        <div class="answer-final">✅ D — p ≤ 1/6</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: At p = 0.4, max additional fee university can charge</span>
+      <span class="paper">P4·Q39 (6406531433914)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">If P=0.4, what is the highest price the university can charge for you to be willing to go ahead and get an MBA? ___________</div>
+    <p class="accepted">Accepted Answer: 2.8</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step"><strong>Step 1.</strong> Net surplus from MBA at general cost C: π_MBA(C, p) = 20p + 14 − C.</div>
+        <div class="step"><strong>Step 2.</strong> π_NoMBA(p) = 8p + 6.</div>
+        <div class="step"><strong>Step 3.</strong> At p = 0.4, indifference cost C* = (20·0.4 + 14) − (8·0.4 + 6) = 22 − 9.2 = 12.8.</div>
+        <div class="step"><strong>Step 4.</strong> The current cost is 10, so the maximum <em>additional</em> price the university can charge above 10 is 12.8 − 10 = <strong>2.8</strong>.</div>
+        <div class="answer-final">✅ 2.8 (extra fee above the current $10)</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

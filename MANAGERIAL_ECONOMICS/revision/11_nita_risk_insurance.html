@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>11 — Nita Utility / Risk / Insurance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-50">50% probability • 2/4 papers</span>
+    <span class="tier-tag">TIER 3</span>
+    <h1>11. Nita's Utility, Risk Preference and Insurance</h1>
+    <p class="nav">Numbers identical across P1·Q3–5 and P2·Q14–16.</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Risk preference from the shape of u(·)</h3>
+    <p>Given a Bernoulli utility function u(I) over income I, the curvature tells you risk attitude:</p>
+    <ul>
+      <li><strong>Concave</strong> u (e.g. √I, ln I) ⇒ <strong>risk averse</strong>: certain $X is worth more than a fair gamble with mean $X.</li>
+      <li><strong>Linear</strong> u ⇒ risk neutral.</li>
+      <li><strong>Convex</strong> u ⇒ risk loving.</li>
+    </ul>
+    <p>u(I) = √(10I) is concave (second derivative negative) ⇒ Nita is <strong>risk averse</strong>.</p>
+
+    <h3>Expected utility (EU) and certainty equivalent (CE)</h3>
+    <p>For a lottery (p, I_high; 1−p, I_low):</p>
+    <span class="formula">EU = p·u(I_high) + (1 − p)·u(I_low)
+CE is the certain income s.t. u(CE) = EU
+Risk premium = E[I] − CE  ≥ 0  for risk-averse u</span>
+    <p>The risk premium is the maximum amount the agent would <em>pay</em> to convert the lottery into its expected value with certainty — i.e. the most she'd pay for full insurance.</p>
+
+    <h3>Decision rule for taking the risky job</h3>
+    <p>Compare the certain utility of the current job to the expected utility of the new job. Take the one with higher utility.</p>
+
+    <h3>Numbers for this question</h3>
+    <span class="formula">u(I) = √(10I)         I in thousand $
+Current job:   I = 40, certain
+New job:       0.6 chance of 44, 0.4 chance of 33
+
+u(40) = √400 = 20.000        ← current utility
+u(44) = √440 ≈ 20.976
+u(33) = √330 ≈ 18.166
+EU(new) = 0.6·20.976 + 0.4·18.166 ≈ 19.852
+
+Since 19.852 &lt; 20.000, DO NOT take the new job.</span>
+
+    <h3>Insurance willingness-to-pay (in case she does take it)</h3>
+    <span class="formula">E[I_new]   = 0.6·44 + 0.4·33 = 39.600 (thousand)
+CE of EU=19.852 ⇒ √(10·CE) = 19.852
+                ⇒ 10·CE = 394.10
+                ⇒ CE = 39.410 (thousand)
+
+WTP for full insurance = E[I] − CE = 39.600 − 39.410
+                        ≈ 0.190 thousand
+                        ≈ $190</span>
+    <p>The accepted answer band 188–208 brackets this calculation; small rounding gives values in that range.</p>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> Suppose that Nita's utility function is given by u(I) = (10I)^0.5, where I represents annual income in thousands of dollars. Suppose that Nita is currently earning an income of $40,000 (I = 40) and can earn that income next year with certainty. She is offered a chance to take a new job that offers a 0.6 probability of earning $44,000 and a 0.4 probability of earning $33,000. Based on the above data, answer the given subquestions.</div>
+
+  <!-- Risk preference -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: "Nita's risk preferences are"</span>
+      <span class="paper">P1·Q3 (640653821293) • P2·Q14 (640653903001)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>Nita's risk preferences are</strong></div>
+    <ul class="options">
+      <li class="correct"><span class="letter">A.</span> Risk averse</li>
+      <li><span class="letter">B.</span> Risk loving</li>
+      <li><span class="letter">C.</span> Risk neutral</li>
+      <li><span class="letter">D.</span> Cannot be determined</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">u(I) = √(10I) is the square-root function — strictly concave (u''(I) &lt; 0).</div>
+        <div class="step">Concave Bernoulli utility ⇔ risk averse: certainty-equivalent &lt; expected value of the lottery.</div>
+        <div class="opt-analysis right"><strong>A — Correct.</strong> Concave u ⇒ risk averse.</div>
+        <div class="opt-analysis wrong"><strong>B — Wrong.</strong> Convex u would be risk-loving.</div>
+        <div class="opt-analysis wrong"><strong>C — Wrong.</strong> Linear u would be risk-neutral.</div>
+        <div class="opt-analysis wrong"><strong>D — Wrong.</strong> u is fully specified.</div>
+        <div class="answer-final">✅ Risk averse</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Take the job? -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: "Should Nita take up the new job?"</span>
+      <span class="paper">P1·Q4 (640653821294) • P2·Q15 (640653903002)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>Should Nita take up the new job?</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Yes</li>
+      <li class="correct"><span class="letter">B.</span> No</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step"><strong>Step 1 — Current utility (certain):</strong> u(40) = √(10·40) = √400 = 20.</div>
+        <div class="step"><strong>Step 2 — Expected utility of the new job:</strong><br>
+        u(44) = √440 ≈ 20.976; u(33) = √330 ≈ 18.166.<br>
+        EU = 0.6·20.976 + 0.4·18.166 = 12.586 + 7.266 ≈ 19.852.</div>
+        <div class="step"><strong>Step 3 — Compare:</strong> 19.852 &lt; 20 ⇒ new job has lower expected utility.</div>
+        <div class="step">Sanity-check on expected income: E[I_new] = 0.6·44 + 0.4·33 = 39.6 &lt; 40, even before risk-aversion adjustment.</div>
+        <div class="answer-final">✅ No — current certain $40k is strictly preferred</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Insurance willingness -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: "If Nita is willing to join the new job and also to buy insurance to protect against the variable income associated with the new job, how much would she be willing to pay for that insurance (in $)?"</span>
+      <span class="paper">P1·Q5 (640653821295) • P2·Q16 (640653903003)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">If Nita is willing to join the new job and also to buy insurance to protect against the variable income associated with the new job, how much would she be willing to pay for that insurance (in $)? ___________</div>
+    <p class="accepted">Accepted Answer: 188 to 208</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step"><strong>Step 1 — EU of the lottery:</strong> EU = 0.6·√440 + 0.4·√330 ≈ 19.852.</div>
+        <div class="step"><strong>Step 2 — Find certainty equivalent CE:</strong><br>
+        u(CE) = EU ⇒ √(10·CE) = 19.852 ⇒ 10·CE = 19.852² ≈ 394.10 ⇒ CE ≈ 39.410 (thousand $).</div>
+        <div class="step"><strong>Step 3 — Maximum WTP for insurance = risk premium:</strong><br>
+        E[I] − CE = 39.600 − 39.410 ≈ 0.190 (thousand $) ≈ $190.</div>
+        <div class="step">Different rounding choices give answers in the band $188–$208 (the accepted range).</div>
+        <div class="answer-final">✅ Approx $190 (within accepted band 188–208)</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

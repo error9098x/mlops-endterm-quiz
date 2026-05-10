@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>23 — Pizza Tax Incidence (CS / PS / DWL)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>23. Pizza Tax — Equilibrium, Incidence, CS, PS, DWL</h1>
+    <p class="nav">P4·Q24–33</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Mechanics of a per-unit specific tax</h3>
+    <p>A specific tax t introduces a wedge between the price the buyer pays (P_b) and the price the seller receives (P_s):</p>
+    <span class="formula">P_b − P_s = t
+Q^d(P_b) = Q^s(P_s)</span>
+
+    <h3>Surplus accounting</h3>
+    <span class="formula">CS_before = ½·(P_max − P*)·Q*
+PS_before = ½·(P* − P_min)·Q*
+After tax:
+  CS_after  = ½·(P_max − P_b)·Q_new
+  PS_after  = ½·(P_s − P_min)·Q_new
+  Tax rev   = t·Q_new
+  DWL       = ½·t·(Q* − Q_new)
+  ΔCS = CS_before − CS_after
+  ΔPS = PS_before − PS_after</span>
+
+    <h3>Numbers</h3>
+    <span class="formula">Demand:  P = 300 − Q  ⇒ P_max = 300
+Supply:  P = 60 + 2Q ⇒ P_min = 60
+Tax t = 15</span>
+
+    <h3>Pre-tax</h3>
+    <span class="formula">300 − Q = 60 + 2Q ⇒ Q* = 80, P* = 220
+CS_pre = ½·(300 − 220)·80 = 3,200
+PS_pre = ½·(220 − 60)·80  = 6,400</span>
+
+    <h3>Post-tax</h3>
+    <span class="formula">P_b − P_s = 15  with P_b = 300 − Q, P_s = 60 + 2Q
+⇒ 300 − Q − 60 − 2Q = 15
+⇒ 3Q = 225 ⇒ Q_new = 75
+P_b = 225, P_s = 210</span>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> The market demand curve for pizzas is P = 300 − Q and the market supply curve is P = 60 + 2Q. A tax of t = 15 INR is imposed on one unit of pizza sold. Answer the given subquestions.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Pre-tax (P*, Q*)</span>
+      <span class="paper">P4·Q24 (6406531433899)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The equilibrium quantity and price before incidence of tax are</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> P*=80 INR, Q*=220 units</li>
+      <li class="correct"><span class="letter">B.</span> P*=220 INR, Q*=80 units</li>
+      <li><span class="letter">C.</span> P*=180 INR, Q*=60 units</li>
+      <li><span class="letter">D.</span> P*=60 INR, Q*=180 units</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">300 − Q = 60 + 2Q ⇒ Q = 80; P = 220.</div>
+        <div class="answer-final">✅ B — P*=220, Q*=80</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Pre-tax CS</span>
+      <span class="paper">P4·Q25 (6406531433900)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>Consumer surplus before incidence of tax is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> INR 4500</li>
+      <li><span class="letter">B.</span> INR 2700</li>
+      <li class="correct"><span class="letter">C.</span> INR 3200</li>
+      <li><span class="letter">D.</span> INR 4200</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">CS = ½·(300 − 220)·80 = ½·80·80 = 3,200.</div>
+        <div class="answer-final">✅ C — INR 3,200</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Pre-tax PS</span>
+      <span class="paper">P4·Q26 (6406531433901)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>Producer surplus before incidence of tax is</strong></div>
+    <ul class="options">
+      <li class="correct"><span class="letter">A.</span> INR 6400</li>
+      <li><span class="letter">B.</span> INR 4600</li>
+      <li><span class="letter">C.</span> INR 3700</li>
+      <li><span class="letter">D.</span> INR 2700</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">PS = ½·(220 − 60)·80 = ½·160·80 = 6,400.</div>
+        <div class="answer-final">✅ A — INR 6,400</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Q after tax</span>
+      <span class="paper">P4·Q27 (6406531433902)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The equilibrium quantity after the incidence of tax is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Q*=60 units</li>
+      <li><span class="letter">B.</span> Q*=80 units</li>
+      <li class="correct"><span class="letter">C.</span> Q*=75 units</li>
+      <li><span class="letter">D.</span> Q*=180 units</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">P_b − P_s = 15 ⇒ 300 − Q − (60 + 2Q) = 15 ⇒ 3Q = 225 ⇒ Q = 75.</div>
+        <div class="answer-final">✅ C — Q* = 75</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: P_b after tax</span>
+      <span class="paper">P4·Q28 (6406531433903)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The new price that buyer pays after incidence of tax is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> P=220 INR</li>
+      <li><span class="letter">B.</span> P=190 INR</li>
+      <li><span class="letter">C.</span> P=180 INR</li>
+      <li class="correct"><span class="letter">D.</span> P=225 INR</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">P_b = 300 − Q_new = 300 − 75 = 225.</div>
+        <div class="answer-final">✅ D — INR 225</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: P_s after tax</span>
+      <span class="paper">P4·Q29 (6406531433904)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The net price received by the seller after incidence of tax</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> P=220 INR</li>
+      <li><span class="letter">B.</span> P=225 INR</li>
+      <li><span class="letter">C.</span> P=190 INR</li>
+      <li class="correct"><span class="letter">D.</span> P=210 INR</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">P_s = 60 + 2·75 = 210. (Or P_s = P_b − t = 225 − 15 = 210.)</div>
+        <div class="answer-final">✅ D — INR 210</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Loss in CS</span>
+      <span class="paper">P4·Q30 (6406531433905)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The loss in consumer surplus due to incidence of tax is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> 527.5 INR</li>
+      <li class="correct"><span class="letter">B.</span> 387.5 INR</li>
+      <li><span class="letter">C.</span> 478.5 INR</li>
+      <li><span class="letter">D.</span> 268.5 INR</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">CS_after = ½·(300 − 225)·75 = ½·75·75 = 2,812.5.</div>
+        <div class="step">ΔCS = 3,200 − 2,812.5 = 387.5.</div>
+        <div class="answer-final">✅ B — 387.5 INR</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Loss in PS</span>
+      <span class="paper">P4·Q31 (6406531433906)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The loss in producer surplus due to incidence of tax is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> INR 565</li>
+      <li><span class="letter">B.</span> INR 845</li>
+      <li class="correct"><span class="letter">C.</span> INR 775</li>
+      <li><span class="letter">D.</span> INR 695</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">PS_after = ½·(210 − 60)·75 = ½·150·75 = 5,625.</div>
+        <div class="step">ΔPS = 6,400 − 5,625 = 775.</div>
+        <div class="answer-final">✅ C — INR 775</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Total tax revenue</span>
+      <span class="paper">P4·Q32 (6406531433907)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>The total tax revenue is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> INR 1255</li>
+      <li><span class="letter">B.</span> INR 1075</li>
+      <li><span class="letter">C.</span> INR 1535</li>
+      <li class="correct"><span class="letter">D.</span> INR 1125</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Tax revenue = t · Q_new = 15 · 75 = 1,125.</div>
+        <div class="answer-final">✅ D — INR 1,125</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: DWL</span>
+      <span class="paper">P4·Q33 (6406531433908)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 0.50</span>
+    </div>
+    <div class="qtext"><strong>Deadweight loss of tax is</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> INR 48.5</li>
+      <li class="correct"><span class="letter">B.</span> INR 37.5</li>
+      <li><span class="letter">C.</span> INR 89.5</li>
+      <li><span class="letter">D.</span> INR 68.5</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">DWL = ½ · t · ΔQ = ½ · 15 · (80 − 75) = ½ · 15 · 5 = 37.5.</div>
+        <div class="step">Cross-check: ΔCS + ΔPS − tax rev = 387.5 + 775 − 1,125 = 37.5 ✓.</div>
+        <div class="answer-final">✅ B — INR 37.5</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

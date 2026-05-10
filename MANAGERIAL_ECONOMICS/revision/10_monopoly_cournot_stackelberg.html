@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>10 — Monopoly + Cournot + Stackelberg</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-50">50% probability • 2/4 papers</span>
+    <span class="tier-tag">TIER 3</span>
+    <h1>10. Monopoly &nbsp;→&nbsp; Cournot Duopoly &nbsp;→&nbsp; Stackelberg (Q = 53 − P, MC = $5)</h1>
+    <p class="nav">A 14-part comprehension. Numbers <strong>identical</strong> across P1·Q6–19 and P3·Q2–15.</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>The single setup, three market structures</h3>
+    <p>Same demand, same costs — only the strategic interaction changes. Memorise the punchlines:</p>
+    <ul>
+      <li><strong>Monopoly:</strong> P &gt; MC; chooses Q where MR = MC. Highest price, lowest output, highest profit.</li>
+      <li><strong>Cournot duopoly:</strong> firms simultaneously pick quantities. Each takes the rival's quantity as given. Lower P than monopoly, higher Q.</li>
+      <li><strong>Stackelberg:</strong> one firm (the leader) commits first, the follower best-responds. Total Q rises further, P falls further; the leader makes <em>more</em> than the follower.</li>
+    </ul>
+
+    <h3>1) Monopoly — derivation template</h3>
+    <span class="formula">Demand:    P = 53 − Q
+TR     = P·Q = (53 − Q)·Q
+MR     = 53 − 2Q
+MC     = 5
+MR = MC ⇒ 53 − 2Q = 5 ⇒ Q* = 24
+P*     = 53 − 24 = 29
+Profit = (P − AC)·Q = (29 − 5)·24 = 576</span>
+
+    <h3>2) Cournot — best-response and symmetric Nash</h3>
+    <p>Firm 1's profit: π₁ = (53 − Q₁ − Q₂ − 5) Q₁ = (48 − Q₁ − Q₂) Q₁.</p>
+    <span class="formula">FOC ∂π₁/∂Q₁ = 48 − 2Q₁ − Q₂ = 0
+⇒ Q₁* = (48 − Q₂)/2          (best-response)
+By symmetry Q₁ = Q₂ ⇒ Q* = (48 − Q*)/2
+⇒ 3Q* = 48 ⇒ Q₁* = Q₂* = 16
+Total Q = 32, P* = 53 − 32 = 21
+π₁ = π₂ = (21 − 5)·16 = 256</span>
+
+    <h3>3) Stackelberg — substitute the follower's reaction into the leader's problem</h3>
+    <p>Follower (firm 2) plays the Cournot best-response: Q₂ = (48 − Q₁)/2. Leader (firm 1) maximises π₁ = (48 − Q₁ − Q₂)Q₁ subject to that.</p>
+    <span class="formula">π₁ = (48 − Q₁ − (48 − Q₁)/2)·Q₁
+   = ((48 − Q₁)/2)·Q₁
+FOC ⇒ 48 − 2Q₁ = 0 ⇒ Q₁* = 24
+Q₂* = (48 − 24)/2 = 12
+Total Q = 36, P* = 53 − 36 = 17
+π₁ = (17 − 5)·24 = 288     ← leader profit
+π₂ = (17 − 5)·12 = 144     ← follower profit</span>
+
+    <h3>Compare the three</h3>
+    <span class="formula">Structure       Q_total   P     Total profit
+Monopoly        24        29    576
+Cournot         32        21    512  (256 each)
+Stackelberg     36        17    432  (288 + 144)</span>
+    <p>As competition deepens, total quantity rises, price falls, and total industry profit shrinks — exactly the pattern you'd expect.</p>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> A monopolist can produce at a constant average (and marginal) cost of AC = MC = $5. It faces a market demand curve given by Q = 53 − P. Based on the above data, answer the given subquestions.</div>
+
+  <!-- Q7 / Q3 — P* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (P*)</span>
+      <span class="paper">P1·Q7 (640653821297) • P3·Q3 (6406531250118)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">Calculate the profit-maximizing Price (in $) for this monopolist P* = ___________</div>
+    <p class="accepted">Accepted Answer: 29</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">From P = 53 − Q, TR = (53 − Q)Q, so MR = 53 − 2Q.</div>
+        <div class="step">MR = MC: 53 − 2Q = 5 ⇒ Q* = 24.</div>
+        <div class="step">P* = 53 − 24 = 29.</div>
+        <div class="answer-final">✅ P* = $29</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q8 / Q4 — Q* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Q*)</span>
+      <span class="paper">P1·Q8 (640653821298) • P3·Q4 (6406531250119)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">Calculate the profit maximizing quantity for this monopolist Q* = ___________</div>
+    <p class="accepted">Accepted Answer: 24</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Already computed above: 53 − 2Q = 5 ⇒ Q* = 24.</div>
+        <div class="answer-final">✅ Q* = 24 units</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q9 / Q5 — Profit -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Profit)</span>
+      <span class="paper">P1·Q9 (640653821299) • P3·Q5 (6406531250120)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">What will be the profit of this monopolist? Profit = ___________</div>
+    <p class="accepted">Accepted Answer: 576</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Profit = (P − AC) · Q = (29 − 5) × 24 = 24 × 24 = 576.</div>
+        <div class="answer-final">✅ Profit = $576</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===================== Cournot ===================== -->
+  <div class="qstem"><strong>Comprehension extension (Cournot, verbatim):</strong> Suppose a second firm enters the market. Let Q1 be the output of the first firm and Q2 be the output of the second. Market demand is now given by Q1 + Q2 = 53 − P. Assuming that this second firm has the same costs as the first and the firms are competing as per the Cournot competition, find out the equilibrium quantity for each firm, equilibrium price and profit of each firm (π1, π2).</div>
+
+  <!-- Q10 / Q6 — Q1* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Cournot Q1*)</span>
+      <span class="paper">P1·Q10 (640653821300) • P3·Q6 (6406531250121)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">Q1* = ___________</div>
+    <p class="accepted">Accepted Answer: 16</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Firm 1's profit: π₁ = (53 − Q₁ − Q₂ − 5)Q₁ = (48 − Q₁ − Q₂)Q₁.</div>
+        <div class="step">∂π₁/∂Q₁ = 48 − 2Q₁ − Q₂ = 0 ⇒ Q₁ = (48 − Q₂)/2.</div>
+        <div class="step">Symmetric Nash: Q₁ = Q₂ ⇒ 3Q* = 48 ⇒ Q₁* = 16.</div>
+        <div class="answer-final">✅ Q₁* = 16</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q11 / Q7 — Q2* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Cournot Q2*)</span>
+      <span class="paper">P1·Q11 (640653821301) • P3·Q7 (6406531250122)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">Q2* = ___________</div>
+    <p class="accepted">Accepted Answer: 16</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">By symmetry of costs, Q₂* = Q₁* = 16.</div>
+        <div class="answer-final">✅ Q₂* = 16</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q12 / Q8 — P* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Cournot P*)</span>
+      <span class="paper">P1·Q12 (640653821302) • P3·Q8 (6406531250123)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">P* = ___________</div>
+    <p class="accepted">Accepted Answer: 21</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Total Q = 16 + 16 = 32.</div>
+        <div class="step">P* = 53 − 32 = 21.</div>
+        <div class="answer-final">✅ P* = $21</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q13 / Q9 — π1 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Cournot π₁)</span>
+      <span class="paper">P1·Q13 (640653821303) • P3·Q9 (6406531250124)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">π1 = ___________</div>
+    <p class="accepted">Accepted Answer: 256</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">π₁ = (P* − MC)·Q₁* = (21 − 5)(16) = 16 × 16 = 256.</div>
+        <div class="answer-final">✅ π₁ = $256</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q14 / Q10 — π2 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Cournot π₂)</span>
+      <span class="paper">P1·Q14 (640653821304) • P3·Q10 (6406531250125)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">π2 = ___________</div>
+    <p class="accepted">Accepted Answer: 256</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">By symmetry π₂ = π₁ = 256.</div>
+        <div class="answer-final">✅ π₂ = $256</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===================== Stackelberg ===================== -->
+  <div class="qstem"><strong>Comprehension extension (Stackelberg, verbatim):</strong> Now suppose that the two firms are competing in the Stackelberg manner where one of the firms makes its output decision before the other. Suppose Firm 1 is the Stackelberg leader (i.e., makes its output decisions before Firm 2). Calculate the equilibrium quantity for the firms, equilibrium market price and profits of both the firms (π1, π2) in equilibrium.</div>
+
+  <!-- Q15 / Q11 — Q1* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Stackelberg Q1*)</span>
+      <span class="paper">P1·Q15 (640653821305) • P3·Q11 (6406531250126)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">Q1* = ___________</div>
+    <p class="accepted">Accepted Answer: 24</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Follower's reaction (same as Cournot best-response): Q₂ = (48 − Q₁)/2.</div>
+        <div class="step">Leader maximises π₁ = (48 − Q₁ − Q₂)Q₁ = (48 − Q₁ − (48 − Q₁)/2)Q₁ = ((48 − Q₁)/2)Q₁.</div>
+        <div class="step">FOC: (48 − 2Q₁)/2 = 0 ⇒ Q₁* = 24.</div>
+        <div class="answer-final">✅ Q₁* = 24 (the leader produces the monopoly output!)</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q16 / Q12 — Q2* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Stackelberg Q2*)</span>
+      <span class="paper">P1·Q16 (640653821306) • P3·Q12 (6406531250127)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">Q2* = ___________</div>
+    <p class="accepted">Accepted Answer: 12</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Q₂* = (48 − 24)/2 = 12.</div>
+        <div class="answer-final">✅ Q₂* = 12</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q17 / Q13 — P* -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Stackelberg P*)</span>
+      <span class="paper">P1·Q17 (640653821307) • P3·Q13 (6406531250128)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">P* = ___________</div>
+    <p class="accepted">Accepted Answer: 17</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Total Q = 24 + 12 = 36.</div>
+        <div class="step">P* = 53 − 36 = 17.</div>
+        <div class="answer-final">✅ P* = $17</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q18 / Q14 — π1 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Stackelberg π₁)</span>
+      <span class="paper">P1·Q18 (640653821308) • P3·Q14 (6406531250129)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">π1 = ___________</div>
+    <p class="accepted">Accepted Answer: 288</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">π₁ = (P − MC)·Q₁ = (17 − 5)(24) = 12 × 24 = 288.</div>
+        <div class="answer-final">✅ π₁ = $288 (leader)</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Q19 / Q15 — π2 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q (Stackelberg π₂)</span>
+      <span class="paper">P1·Q19 (640653821309) • P3·Q15 (6406531250130)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">π2 = ___________</div>
+    <p class="accepted">Accepted Answer: 144</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">π₂ = (P − MC)·Q₂ = (17 − 5)(12) = 12 × 12 = 144.</div>
+        <div class="step">Note π₂ &lt; π₁ — first-mover advantage in Stackelberg.</div>
+        <div class="answer-final">✅ π₂ = $144 (follower)</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

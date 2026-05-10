@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KV Cache + Tier A — Notebook</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+<style>
+:root{
+  --paper:#f4ede0;
+  --paper-deep:#ebe2d0;
+  --ink:#1d1d1f;
+  --ink-soft:#3a3a3d;
+  --ink-muted:#6c6a64;
+  --rust:#8b2c0e;
+  --rust-soft:#c44a1f;
+  --sage:#3d5a47;
+  --ochre:#a0651a;
+  --indigo:#1f3a5f;
+  --line:#c9bfa8;
+  --line-soft:#dcd2bb;
+  --hi:#fde68a;
+  --serif:'Crimson Pro', Georgia, serif;
+  --display:'Fraunces', Georgia, serif;
+  --mono:'JetBrains Mono', Menlo, monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);
+  background-image:
+    radial-gradient(at 20% 30%, rgba(160,101,26,.04) 0%, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(139,44,14,.03) 0%, transparent 50%);
+  color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.04 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  pointer-events:none;z-index:1;opacity:.6;
+}
+.frame{position:relative;z-index:2;max-width:820px;margin:0 auto;padding:60px 32px 120px}
+
+.brand{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:48px;
+}
+h1{
+  font-family:var(--display);font-weight:300;font-size:54px;line-height:1;letter-spacing:-.03em;
+  margin:0 0 8px;font-variation-settings:"opsz" 144,"SOFT" 50;
+}
+h1 em{font-style:italic;font-weight:300;color:var(--rust);font-variation-settings:"opsz" 144,"SOFT" 80}
+.subtitle{font-style:italic;font-size:20px;color:var(--ink-soft);margin:0 0 40px}
+
+h2{
+  font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:-.02em;
+  margin:80px 0 4px;font-variation-settings:"opsz" 60,"SOFT" 30;
+}
+h2 .num{
+  font-family:var(--mono);font-size:11px;font-weight:500;color:var(--rust);
+  letter-spacing:.16em;display:block;margin-bottom:6px;
+}
+h3{
+  font-family:var(--display);font-weight:500;font-size:24px;
+  margin:36px 0 10px;font-style:italic;
+  font-variation-settings:"opsz" 30,"SOFT" 80;
+}
+h4{
+  font-family:var(--display);font-weight:500;font-size:18px;margin:18px 0 6px;
+  font-style:italic;font-variation-settings:"opsz" 24,"SOFT" 80;
+}
+p{margin:12px 0}
+
+.concept{
+  margin:24px 0;padding:22px 28px;background:#fbf7ec;
+  border:1px solid var(--line-soft);border-radius:4px;position:relative;
+}
+.concept::before{
+  content:"intuition";position:absolute;top:-9px;left:18px;background:var(--paper);
+  padding:0 8px;font-family:var(--display);font-style:italic;font-size:13px;color:var(--sage);
+  font-weight:500;
+}
+
+.recipe{
+  margin:30px 0;padding:24px 30px;
+  background:rgba(61,90,71,.08);border:1px solid var(--sage);border-radius:4px;position:relative;
+}
+.recipe::before{
+  content:"recipe";position:absolute;top:-10px;left:24px;background:var(--paper);
+  padding:0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--sage);
+  font-weight:700;
+}
+.recipe ol{padding-left:20px;margin:8px 0 0}
+.recipe ol li{margin:8px 0;font-size:16.5px}
+
+.warn{
+  margin:24px 0;padding:18px 26px;background:#fff8e6;
+  border:1px solid #e8d394;border-left:4px solid var(--ochre);border-radius:3px;position:relative;
+}
+.warn::before{
+  content:"watch out";position:absolute;top:-9px;left:18px;background:var(--paper);
+  padding:0 8px;font-family:var(--display);font-style:italic;font-size:13px;color:var(--ochre);
+  font-weight:500;
+}
+
+/* THE EXAM-QUESTION CARD */
+.q{
+  margin:36px 0;border:1px solid var(--ink);border-radius:4px;
+  background:#fffdf6;overflow:hidden;
+}
+.q-head{
+  background:var(--ink);color:var(--paper);padding:12px 22px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.q-head .marks{color:var(--paper-deep);font-size:11px;letter-spacing:.16em}
+.q-body{
+  padding:24px 28px;font-family:var(--serif);font-size:18px;line-height:1.7;color:var(--ink);
+}
+.q-body p{margin:10px 0}
+.q-body .label{font-weight:600;font-family:var(--display);font-style:italic;color:var(--ink-soft);margin-top:14px}
+.q-body .opt{
+  display:block;margin:8px 0;padding-left:30px;position:relative;font-size:17px;
+}
+.q-body .opt::before{
+  content:"○";position:absolute;left:8px;color:var(--ink-muted);font-size:14px;top:2px;
+}
+.q-body .opt.ms::before{content:"☐"}
+.q-body .answer-input{
+  margin-top:20px;padding:10px 14px;background:#fff;
+  border:1px solid var(--line);border-radius:2px;
+  font-family:var(--mono);font-size:13px;color:var(--ink-muted);
+}
+.q-body .answer-input::before{content:"Answer (Numeric):  ";color:var(--ink);font-family:var(--serif);font-size:14px;font-style:italic}
+.q-body .tflabel{
+  margin-top:14px;font-family:var(--display);font-style:italic;color:var(--ink-soft);
+}
+
+/* SOLUTION REVEAL */
+details.sol{margin-top:18px;background:transparent;border:0}
+details.sol > summary{
+  list-style:none;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--rust);cursor:pointer;padding:9px 16px;
+  background:var(--paper-deep);border:1px solid var(--line);border-radius:2px;
+  user-select:none;transition:all .15s ease;font-weight:700;
+}
+details.sol > summary:hover{background:var(--rust);color:var(--paper);border-color:var(--rust)}
+details.sol > summary::-webkit-details-marker{display:none}
+details.sol > summary::before{content:"▸";display:inline-block;transition:transform .2s ease}
+details.sol[open] > summary::before{transform:rotate(90deg)}
+details.sol[open] > summary::after{content:" — solution"}
+
+.sol-body{
+  margin-top:18px;padding:24px 28px;background:#fbf7ec;
+  border:1px solid var(--line-soft);border-radius:4px;border-left:3px solid var(--sage);
+  animation:fadeUp .35s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.step{
+  margin:16px 0;padding:18px 22px 18px 60px;background:rgba(255,255,255,.55);
+  border:1px solid var(--line-soft);border-radius:4px;position:relative;
+}
+.step .num{
+  position:absolute;left:18px;top:14px;
+  font-family:var(--display);font-style:italic;font-size:32px;font-weight:300;color:var(--rust);
+  line-height:1;font-variation-settings:"opsz" 60,"SOFT" 100;
+}
+.step h4{margin-top:0}
+.step .why{
+  margin-top:10px;padding-left:12px;border-left:2px solid var(--line);
+  color:var(--ink-muted);font-style:italic;font-size:15.5px;
+}
+
+.compute{
+  font-family:var(--mono);font-size:14.5px;line-height:1.85;
+  background:rgba(255,255,255,.7);border:1px solid var(--line-soft);
+  padding:14px 18px;border-radius:3px;margin:12px 0;white-space:pre-wrap;overflow-x:auto;
+}
+
+.formula{
+  margin:14px 0;padding:14px 18px;text-align:center;
+  background:rgba(255,255,255,.5);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  overflow-x:auto;font-size:1.05em;
+}
+
+.final{
+  margin:24px 0;padding:20px 24px;background:var(--ink);color:var(--paper);
+  border-radius:4px;text-align:center;
+}
+.final .label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--paper-deep);
+  margin-bottom:10px;display:block;
+}
+.final .value{
+  font-family:var(--display);font-weight:300;font-size:42px;line-height:1;
+  font-variation-settings:"opsz" 144,"SOFT" 100;
+}
+.final .value em{font-style:italic;color:#f0c674}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-muted);font-weight:600;text-align:left;
+  padding:10px 14px 10px 0;border-bottom:2px solid var(--ink);
+}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+
+hr.fancy{border:0;height:24px;margin:50px 0;text-align:center;position:relative}
+hr.fancy::before{content:"⁂";font-family:var(--display);font-size:20px;color:var(--rust)}
+
+.aside{
+  font-family:var(--display);font-style:italic;font-size:15px;color:var(--ink-muted);
+  border-left:2px solid var(--rust);padding:6px 0 6px 14px;margin:16px 0;
+}
+
+/* "Duplicate confidence builder" mini card */
+.dup{
+  margin:18px 0;padding:18px 22px;background:rgba(31,58,95,.06);
+  border:1px solid rgba(31,58,95,.25);border-left:4px solid var(--indigo);border-radius:3px;
+  position:relative;
+}
+.dup::before{
+  content:"similar — confidence builder";position:absolute;top:-9px;left:18px;background:var(--paper);
+  padding:0 8px;font-family:var(--display);font-style:italic;font-size:13px;color:var(--indigo);
+  font-weight:500;
+}
+.dup-head{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-muted);margin-bottom:8px;
+}
+.dup-q{font-style:italic;color:var(--ink-soft);font-size:16.5px;margin:6px 0}
+.dup-ans{
+  display:inline-block;margin-top:8px;padding:4px 12px;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;border-radius:2px;
+}
+.dup-ans::before{content:"answer ›  ";color:var(--paper-deep);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+
+/* SVG for visual question */
+.svg-mask{
+  display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:16px 0;
+}
+.svg-mask figure{margin:0;text-align:center}
+.svg-mask figcaption{
+  font-family:var(--mono);font-size:11px;color:var(--ink-muted);margin-top:6px;
+}
+
+@media (max-width:680px){
+  .frame{padding:36px 22px 80px}
+  h1{font-size:42px}
+  body{font-size:18px}
+  .step{padding:18px 18px 18px 50px}
+  .final .value{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+
+<div class="brand">
+  <span>Vol. II · KV Cache + Tier A</span>
+  <span>5 PYQs · pre-exam push</span>
+</div>
+
+<h1>The <em>second</em> notebook.</h1>
+<p class="subtitle">KV cache, decoding strategies, top-P sampling, attention numerical follow-ups, causal masks, and a quick MHA / MQA / GQA primer the instructor stressed.</p>
+
+<table>
+<tr><th>section</th><th>what's inside</th></tr>
+<tr><td>§ 1 — KV cache (Tier S)</td><td>Concept · 1 conceptual T/F · 1 numerical compute</td></tr>
+<tr><td>§ 2 — Decoding strategies (Tier A)</td><td>Concept · MSQ comprehension · 3 similar duplicates</td></tr>
+<tr><td>§ 3 — Top-P sampling (Tier A)</td><td>Concept · 1 count question · 1 min-P comprehension · duplicates</td></tr>
+<tr><td>§ 4 — Attention numerical extensions (Tier A)</td><td>Aug 2025 duplicate of Apr 2024 · recover-T from $QK^\top$ · argmax row</td></tr>
+<tr><td>§ 5 — Causal mask &amp; attention patterns (Tier A)</td><td>Visual mask recognition · pattern matching</td></tr>
+<tr><td>§ 6 — MHA / MQA / GQA (Tier A — instructor stressed)</td><td>Concept primer (no direct PYQ but instructor stressed)</td></tr>
+</table>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2 id="kv"><span class="num">§ 1 — Tier S</span>KV Cache.</h2>
+
+<p>During autoregressive generation, the model produces one new token per step. Naïvely, each step would re-compute every previous token's $K$ and $V$ vectors — even though those don't change. <strong>KV caching</strong> stores them once and reuses them, trading memory for speed.</p>
+
+<div class="concept">
+<h4 style="margin-top:0">Why does cache help generation but not BERT-style models?</h4>
+<p>Generation is autoregressive: token $t+1$ depends on tokens $0, \dots, t$, and the model runs once per new token. The $K_i, V_i$ for old tokens never change between steps — perfect cache target.</p>
+<p>BERT-style encoders process the whole sequence in <em>one</em> forward pass. There's no "next step" — every $K_i$ is computed exactly once anyway. So caching them gains nothing.</p>
+</div>
+
+<div class="formula">
+$\text{KV cache per token (bytes)} = 2 \cdot L \cdot H \cdot d_\text{head} \cdot \text{precision}$
+</div>
+
+<table>
+<tr><th>symbol</th><th>meaning</th></tr>
+<tr><td>$2$</td><td>One copy each for $K$ and $V$.</td></tr>
+<tr><td>$L$</td><td>Number of transformer layers (cache lives at every layer).</td></tr>
+<tr><td>$H$</td><td>Number of attention heads.</td></tr>
+<tr><td>$d_\text{head}$</td><td>Per-head dimension.</td></tr>
+<tr><td>precision</td><td>Bytes per number: 4 (FP32), 2 (FP16/BF16), 1 (INT8).</td></tr>
+</table>
+<p>For total cache: multiply by sequence length and batch size.</p>
+
+<!-- Q1: KV cache concept -->
+<div class="q">
+<div class="q-head">
+  <span>Apr 2025 Q5 · True / False</span>
+  <span class="marks">2 marks</span>
+</div>
+<div class="q-body">
+<p>The statement that KV caching is not helpful during inference in encoder models like BERT is</p>
+<p class="opt">TRUE</p>
+<p class="opt">FALSE</p>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+<p>KV caching is a generation-time optimization. It only helps when the model is producing tokens autoregressively, one at a time, where reusing previously-computed keys and values saves work.</p>
+<p>BERT is a bidirectional encoder. It processes the whole input in a single forward pass for tasks like classification, NER, or masked-token prediction. There's no notion of "next token" being generated repeatedly — so every $K, V$ is computed exactly once anyway. Caching them gains nothing.</p>
+<div class="final"><span class="label">final answer</span><span class="value"><em>TRUE</em></span></div>
+</div>
+</details>
+
+<!-- Q2: KV cache numerical -->
+<div class="q">
+<div class="q-head">
+  <span>Dec 2025 Q22 · Short Answer</span>
+  <span class="marks">2 marks</span>
+</div>
+<div class="q-body">
+<p>You are configuring a Large Language Model (LLM) for inference and need to estimate the memory footprint of the KV Cache. Calculate the KV cache memory required per token (in Bytes) given the following model architecture:</p>
+<p>· Number of Layers ($L$): 32</p>
+<p>· Number of Heads ($H$): 16</p>
+<p>· Head Dimension ($d_\text{head}$): 128</p>
+<p>· Precision: 2 Bytes (FP16)</p>
+<div class="answer-input">Answer</div>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+<p>Plug into the formula. Multiply through carefully — these numbers are designed to give a clean answer.</p>
+
+<div class="step">
+<span class="num">1</span>
+<h4>Write the formula and substitute.</h4>
+<div class="compute">KV cache / token = 2 × L × H × d_head × precision
+                 = 2 × 32 × 16 × 128 × 2</div>
+</div>
+
+<div class="step">
+<span class="num">2</span>
+<h4>Multiply, grouping powers of two.</h4>
+<div class="compute">2 × 32  = 64
+64 × 16 = 1,024
+1,024 × 128 = 131,072
+131,072 × 2 = 262,144</div>
+</div>
+
+<div class="final"><span class="label">final answer</span><span class="value"><em>262,144 bytes</em></span></div>
+
+<div class="aside">That's exactly $2^{18}$, or 256 KB per token. For a 4K context, that's 1 GB of KV cache per request — half a 24 GB GPU spent just on cache. This is why people care about MQA/GQA (later in this notebook).</div>
+</div>
+</details>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2 id="decoding"><span class="num">§ 2 — Tier A</span>Decoding strategies.</h2>
+
+<div class="concept">
+<h4 style="margin-top:0">The two-bucket mental model</h4>
+<p>Every decoding strategy ultimately falls into one of two buckets:</p>
+<ul>
+<li><strong>Deterministic</strong>: same input → same output, every time. Greedy, beam search, beam search with width 1.</li>
+<li><strong>Stochastic</strong>: contains a sampling step. Top-K, Top-P, pure sampling, anything-with-temperature-applied-to-sampling.</li>
+</ul>
+<p>The cleanest mental rule: if the algorithm name contains the word <strong>"sampling"</strong>, it's stochastic. Otherwise it's deterministic.</p>
+</div>
+
+<table>
+<tr><th>strategy</th><th>deterministic?</th><th>note</th></tr>
+<tr><td>Greedy</td><td>yes</td><td>argmax every step</td></tr>
+<tr><td>Greedy with varying temperature $T$</td><td>yes</td><td>softmax preserves ordering, so argmax is invariant to $T$</td></tr>
+<tr><td>Beam search, width = 1</td><td>yes</td><td>identical to greedy</td></tr>
+<tr><td>Beam search, width &gt; 1</td><td>yes</td><td>still picks the highest-scoring beam</td></tr>
+<tr><td>Top-K sampling, $K = 1$</td><td>yes</td><td>nucleus is a single token → no choice → equivalent to greedy</td></tr>
+<tr><td>Top-K sampling, $K \geq 2$</td><td>no</td><td>genuine sampling</td></tr>
+<tr><td>Top-P sampling, $P &lt; 1$</td><td>no</td><td>contains sampling step regardless of $P$</td></tr>
+</table>
+
+<!-- DECODING Q1: Apr 2024 Q9 — comprehension preserved -->
+<div class="q">
+<div class="q-head">
+  <span>Apr 2024 Q7–Q9 · Comprehension</span>
+  <span class="marks">0 + 3 + 3 marks</span>
+</div>
+<div class="q-body">
+<p><strong>Question 7 (parent comprehension)</strong></p>
+<p>Suppose a GPT model is pre-trained using the Causal Language Modelling (CLM) objective and fine-tuned on a text summarization task. The context length T of the model was kept at 1024 during both pre-training and fine-tuning. Assume that the model uses Absolute Position Embedding (APE) with learnable parameters. Based on the above data, answer the given subquestions.</p>
+
+<p class="label">Question 8 — MSQ (3 marks)</p>
+<p>A user runs inference on the model N times with an input text that contains 712 tokens (including the special [start] token), then which of the following could be the possible length of summarized text</p>
+<p class="opt ms">256</p>
+<p class="opt ms">16</p>
+<p class="opt ms">1024</p>
+<p class="opt ms">512</p>
+
+<p class="label">Question 9 — MSQ (3 marks)</p>
+<p>A user runs inference on the model N times with an input text that contains 712 tokens (including the special [start] token). However, the user observed that in each run the model generated the exact same summary. Based on this observation, select the decoding strategy that the model might be using</p>
+<p class="opt ms">Greedy decoding strategy</p>
+<p class="opt ms">Beam search with beam size K &gt; 2</p>
+<p class="opt ms">Top-k sampling with K &gt; 3</p>
+<p class="opt ms">Top-P sampling with p = 0.25</p>
+<p class="opt ms">Greedy decoding by varying the temperature parameter T in the softmax function for each run</p>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<h4>Question 8 — possible summary lengths</h4>
+<p>The context window is the budget for input + output. Input is 712 tokens, total budget $T = 1024$, so the output cannot exceed $1024 - 712 = 312$ tokens.</p>
+<div class="compute">256  ≤ 312  ✓
+16   ≤ 312  ✓
+512  > 312  ✗
+1024 > 312  ✗</div>
+<div class="final"><span class="label">Q8 answer</span><span class="value"><em>256, 16</em></span></div>
+
+<h4>Question 9 — same summary every run → which strategies?</h4>
+<p>"Same summary every run" means deterministic. Walk through each option:</p>
+<div class="step">
+<span class="num">1</span>
+<h4>Greedy decoding</h4>
+<p>Argmax every step. Same input → same output. <strong>Deterministic.</strong> ✓</p>
+</div>
+<div class="step">
+<span class="num">2</span>
+<h4>Beam search with K &gt; 2</h4>
+<p>Beam search picks the beam with highest cumulative score. No randomness. <strong>Deterministic.</strong> ✓</p>
+</div>
+<div class="step">
+<span class="num">3</span>
+<h4>Top-K sampling with K &gt; 3</h4>
+<p>"Sampling" in the name = stochastic. <strong>Not deterministic.</strong> ✗</p>
+</div>
+<div class="step">
+<span class="num">4</span>
+<h4>Top-P sampling with p = 0.25</h4>
+<p>Same logic — Top-P always involves a sampling step, even with small $P$. <strong>Not deterministic.</strong> ✗</p>
+</div>
+<div class="step">
+<span class="num">5</span>
+<h4>Greedy decoding by varying T</h4>
+<p>Greedy = argmax. Softmax preserves ordering, so $\text{argmax}(\text{softmax}(z/T))$ is the same regardless of $T$. So argmax is invariant to temperature. <strong>Deterministic.</strong> ✓</p>
+<div class="why">If the question were about "stochastic sampling with varying temperature", that would be different — but greedy with varying T is just greedy.</div>
+</div>
+<div class="final"><span class="label">Q9 answer</span><span class="value"><em>Greedy, Beam K&gt;2, Greedy with varying T</em></span></div>
+
+</div>
+</details>
+
+<!-- DECODING duplicates -->
+<div class="dup">
+<div class="dup-head">Dec 2024 Q10 · MCQ · 3 marks · same toolkit</div>
+<p class="dup-q">"Suppose we use a pre-trained model for text generation with the prompt 'I am going to'. Which of the following decoding strategies can be used such that the pre-trained model generates different text completion each time it is executed?"</p>
+<p>Options were Beam search with beam size 1 / Greedy approach / Top-K with k = 2 / None of these.</p>
+<p>"Different output each time" = stochastic. Beam=1 and greedy are deterministic. Top-K with K=2 is the only stochastic one listed.</p>
+<span class="dup-ans">Top-K with k = 2</span>
+</div>
+
+<div class="dup">
+<div class="dup-head">Dec 2025 Q15 · MSQ · 3 marks · same toolkit, MSQ</div>
+<p class="dup-q">"Which of the following decoding method(s) can generate a different output every time you run the model with the same prompt?"</p>
+<p>Greedy decoding · Beam search width = 1 · Top-p with T = 1 · Top-p with T &gt; 1 · Beam search with beam width &lt; 1.</p>
+<p>Stochastic ones only: both Top-p variants (regardless of temperature). Beam=1 and greedy are deterministic.</p>
+<span class="dup-ans">Top-p T = 1, Top-p T &gt; 1</span>
+</div>
+
+<div class="dup">
+<div class="dup-head">Dec 2025 Q2 · MCQ · 2 marks · related — Top-K with temperature</div>
+<p class="dup-q">"Logits {apple: 2.1, banana: 1.8, grape: 0.4, orange: 0.3, melon: -1.0}. Apply temperature scaling with T = 0.5 and Top-K with K = 2. Which tokens are eligible to be sampled?"</p>
+<p>Temperature scaling sharpens probabilities but doesn't change the ranking. Top-K = 2 keeps the top 2 logits regardless of temperature.</p>
+<span class="dup-ans">apple, banana</span>
+</div>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2 id="topp"><span class="num">§ 3 — Tier A</span>Top-P (nucleus) sampling.</h2>
+
+<div class="concept">
+<h4 style="margin-top:0">What Top-P actually does</h4>
+<ol>
+<li>Sort tokens by probability, descending.</li>
+<li>Take the smallest set whose cumulative probability <strong>≥ P</strong>. That set is the <em>nucleus</em>.</li>
+<li>Renormalize within the nucleus.</li>
+<li>Sample one token from the nucleus.</li>
+</ol>
+<p>For exam purposes, the recurring computation is one of three:</p>
+<ul>
+<li><strong>"How many tokens in the nucleus?"</strong> — count the smallest set with cumulative ≥ P.</li>
+<li><strong>"Min P to include token X?"</strong> — sum probabilities up to and including X.</li>
+<li><strong>"Which P values allow X to be sampled?"</strong> — any P ≥ (cumulative through X).</li>
+</ul>
+</div>
+
+<!-- Q: Aug 2025 Q8 -->
+<div class="q">
+<div class="q-head">
+  <span>Aug 2025 Q8 · Short Answer</span>
+  <span class="marks">2 marks</span>
+</div>
+<div class="q-body">
+<p>Consider the following probability distribution over a vocabulary of 10 tokens:</p>
+<p>[0.06, 0.20, 0.14, 0.06, 0.09, 0.08, 0.05, 0.15, 0.06, 0.11]</p>
+<p>You apply <strong>top-p (nucleus) sampling</strong> with $p = 0.7$. How many tokens are included in the sampling pool?</p>
+<div class="answer-input">Answer</div>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<div class="step">
+<span class="num">1</span>
+<h4>Sort the probabilities, descending.</h4>
+<div class="compute">original:  [0.06, 0.20, 0.14, 0.06, 0.09, 0.08, 0.05, 0.15, 0.06, 0.11]
+sorted:    [0.20, 0.15, 0.14, 0.11, 0.09, 0.08, 0.06, 0.06, 0.06, 0.05]</div>
+</div>
+
+<div class="step">
+<span class="num">2</span>
+<h4>Add cumulatively, stop when ≥ 0.7.</h4>
+<div class="compute">step 1: 0.20                              = 0.20
+step 2: 0.20 + 0.15                       = 0.35
+step 3: 0.20 + 0.15 + 0.14                = 0.49
+step 4: 0.20 + 0.15 + 0.14 + 0.11         = 0.60
+step 5: 0.20 + 0.15 + 0.14 + 0.11 + 0.09  = 0.69
+step 6: 0.20 + 0.15 + 0.14 + 0.11 + 0.09 + 0.08 = 0.77   ≥ 0.7 ✓ STOP</div>
+</div>
+
+<div class="step">
+<span class="num">3</span>
+<h4>Count.</h4>
+<p>Six tokens were needed to cross the 0.7 threshold.</p>
+</div>
+
+<div class="final"><span class="label">final answer</span><span class="value"><em>6</em></span></div>
+
+<div class="aside">Note that step 5 reached 0.69, just short. The threshold is "exceeds P", so we always include the token that pushes us past P. If the cumulative had been exactly 0.70 at step 5, the nucleus would still be 5 tokens.</div>
+</div>
+</details>
+
+<!-- Q: Apr 2025 Q16-18 comprehension preserved -->
+<div class="q">
+<div class="q-head">
+  <span>Apr 2025 Q16–Q18 · Comprehension</span>
+  <span class="marks">0 + 2 + 2 marks</span>
+</div>
+<div class="q-body">
+<p><strong>Question 16 (parent comprehension)</strong></p>
+<p>Consider following distribution generated by a GPT model after feeding the sentence "I love Manali because it is so":</p>
+
+<table style="margin:8px 0 14px;width:auto">
+<tr><th>Token</th><th>Probability</th></tr>
+<tr><td>beautiful</td><td>0.6</td></tr>
+<tr><td>snowy</td><td>0.15</td></tr>
+<tr><td>hilly</td><td>0.08</td></tr>
+<tr><td>cold</td><td>0.05</td></tr>
+<tr><td>good</td><td>0.01</td></tr>
+<tr><td>bad</td><td>0.005</td></tr>
+<tr><td>...</td><td>...</td></tr>
+</table>
+
+<p>Please note that the words are listed in decreasing order of their probabilities. Based on the above data, answer the given subquestions.</p>
+
+<p class="label">Question 17 — SA (2 marks)</p>
+<p>If you are using the Top-P sampling method, what should be the minimum value of P to make sure that "hilly" could be selected as an output?</p>
+<div class="answer-input">Answer</div>
+
+<p class="label">Question 18 — MSQ (2 marks)</p>
+<p>What value of P will allow "bad" to be selected in the output?</p>
+<p class="opt ms">1</p>
+<p class="opt ms">0.9</p>
+<p class="opt ms">0.95</p>
+<p class="opt ms">0.005</p>
+<p class="opt ms">0.75</p>
+<p class="opt ms">0.88</p>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<h4>Question 17 — minimum P for "hilly"</h4>
+<p>For "hilly" to enter the nucleus, the cumulative sum must reach <em>at least</em> the cumulative-up-to-hilly value. Sum the probabilities of beautiful, snowy, and hilly:</p>
+<div class="compute">beautiful + snowy + hilly = 0.6 + 0.15 + 0.08 = 0.83</div>
+<p>So the nucleus first contains "hilly" when $P \geq 0.83$. Any smaller value would stop at snowy.</p>
+<div class="final"><span class="label">Q17 answer</span><span class="value"><em>0.83 (accepted: 0.825 to 0.835)</em></span></div>
+
+<h4>Question 18 — which P values allow "bad"?</h4>
+<p>For "bad" to be in the nucleus, cumulative sum through "bad" must be reached:</p>
+<div class="compute">0.6 + 0.15 + 0.08 + 0.05 + 0.01 + 0.005 = 0.895</div>
+<p>So P must be ≥ 0.895. From the options:</p>
+<div class="compute">P = 1     ≥ 0.895  ✓
+P = 0.95  ≥ 0.895  ✓
+P = 0.9   ≥ 0.895  ✓
+P = 0.88  &lt; 0.895  ✗
+P = 0.75  &lt; 0.895  ✗
+P = 0.005 &lt; 0.895  ✗</div>
+<div class="final"><span class="label">Q18 answer</span><span class="value"><em>1, 0.95, 0.9</em></span></div>
+
+</div>
+</details>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2 id="attn-num"><span class="num">§ 4 — Tier A</span>Attention numerical, continued.</h2>
+
+<p>You already worked through Apr 2024 Q16–Q18 (the "i like coffee much" cluster) and Aug 2025 Q9–Q11 (the "you enjoy tea often" duplicate). Two more attention-numerical patterns remain.</p>
+
+<div class="dup">
+<div class="dup-head">Aug 2025 Q9–Q11 · the duplicate of Apr 2024 Q16–Q18 · 0 + 3 + 2 marks</div>
+<p class="dup-q">Identical structure: vocab, embedding $E$, $W_Q W_K W_V W_O$ given, attention matrix $A$ given for one ordering, then asks (i) representation of one word and (ii) attention score in a permuted sentence. The trick is the same — without positional encoding, attention is permutation-invariant, so you can read the answer off the original $A$ matrix.</p>
+<p>Q10 accepted answer: 0.92 to 1.0 — we calculated 0.95.</p>
+<p>Q11 accepted answer: 0.04 to 0.10 — same as $A[2,3]$ in the original matrix.</p>
+</div>
+
+<!-- Q: Apr 2024 Q19-20 (recover seq len from QK^T) — comprehension preserved -->
+<div class="q">
+<div class="q-head">
+  <span>Apr 2024 Q19–Q20 · Comprehension</span>
+  <span class="marks">0 + 3 marks</span>
+</div>
+<div class="q-body">
+<p><strong>Question 19 (parent comprehension)</strong></p>
+<p>Consider a GPT model trained using Causal Language Modelling (CLM) objective. The matrix below shows the elements of $QK^T$ in the first layer of the model.</p>
+<div class="compute">[0.97 2.56 0.25 2.36 3.96 1.83 2.31 0.77]
+[2.04 2.55 3.35 2.21 1.94 0.16 1.49 0.99]
+[2.34 3.65 2.63 0.95 3.37 3.59 1.3  2.02]
+[0.94 0.41 2.26 2.29 3.92 2.48 1.77 3.85]
+[0.78 2.81 0.26 0.3  2.16 2.56 3.99 2.83]
+[3.02 2.28 1.59 3.77 2.58 3.41 1.8  3.93]
+[3.09 1.23 2.02 1.77 0.42 0.99 2.05 2.0 ]
+[3.12 1.79 1.78 1.6  1.0  1.86 2.71 0.82]</div>
+
+<p class="label">Question 20 — SA (3 marks)</p>
+<p>What is the input sequence length that would have generated this matrix?</p>
+<div class="answer-input">Answer</div>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<p>The matrix $QK^\top$ is always $T \times T$ where $T$ is the input sequence length. Each query has one row, each key has one column, and there are $T$ of each.</p>
+
+<div class="step">
+<span class="num">1</span>
+<h4>Count the rows (or columns) of the given matrix.</h4>
+<p>The matrix shown has 8 rows and 8 columns.</p>
+</div>
+
+<div class="step">
+<span class="num">2</span>
+<h4>Set the dimension equal to $T$.</h4>
+<div class="compute">QK^T is T × T,  matrix is 8 × 8  ⇒  T = 8</div>
+</div>
+
+<div class="final"><span class="label">final answer</span><span class="value"><em>8</em></span></div>
+
+<div class="aside">If a question gave you only the rows (e.g., a list of 8 rows where columns weren't visible), you'd still get 8 — both dimensions of $QK^\top$ are $T$ since $Q$ and $K$ both have $T$ tokens.</div>
+
+</div>
+</details>
+
+<!-- Q: Apr 2024 Q21-22 (argmax in attention row) — comprehension preserved -->
+<div class="q">
+<div class="q-head">
+  <span>Apr 2024 Q19, Q21, Q22 · Comprehension continued</span>
+  <span class="marks">0 + 4 + 4 marks</span>
+</div>
+<div class="q-body">
+<p>(Same parent: the $QK^\top$ matrix from Q19.)</p>
+
+<p class="label">Question 21 — MSQ (4 marks)</p>
+<p>Suppose the dimension of value vector, $d_v = 16$, then which of the following could be the dimensions of the key and query vectors $(d_k, d_q)$?</p>
+<p class="opt ms">(8, 8)</p>
+<p class="opt ms">(64, 64)</p>
+<p class="opt ms">(32, 32)</p>
+<p class="opt ms">(16, 16)</p>
+<p class="opt ms">(8, 16)</p>
+<p class="opt ms">(16, 8)</p>
+
+<p class="label">Question 22 — SA (4 marks)</p>
+<p>Suppose we pass this $QK^T$ through the softmax function to compute the final attention score. Following <strong>zero-based</strong> indexing, at time step $t_3$, the attention score for the query $q_3$ is highest for the $i$-th key $k_i$. Enter the value of $i$.</p>
+<div class="answer-input">Answer</div>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<h4>Question 21 — possible $(d_k, d_q)$</h4>
+<p>Two constraints:</p>
+<ol>
+<li>$d_q = d_k$ — the query and key have to share dimension for $QK^\top$ to make sense (their dot product needs equal-length vectors).</li>
+<li>$d_v$ can be different from $d_k$ — the value vector is independent.</li>
+</ol>
+<p>So any pair where $d_k = d_q$ is allowed. The asymmetric ones (8, 16) and (16, 8) are out.</p>
+<div class="final"><span class="label">Q21 answer</span><span class="value"><em>(8, 8), (64, 64), (32, 32), (16, 16)</em></span></div>
+
+<h4>Question 22 — argmax of softmax row at $t_3$, query $q_3$</h4>
+<p>Softmax preserves ordering. So $\text{argmax}(\text{softmax}(\text{row}))$ = $\text{argmax}(\text{row})$. We don't need to compute the softmax — just find the largest entry in row 3 of $QK^\top$.</p>
+
+<div class="step">
+<span class="num">1</span>
+<h4>Read row 3 (zero-indexed = the 4th row from the top).</h4>
+<div class="compute">row 3:  [0.94, 0.41, 2.26, 2.29, 3.92, 2.48, 1.77, 3.85]
+indices: 0     1     2     3     4     5     6     7</div>
+</div>
+
+<div class="step">
+<span class="num">2</span>
+<h4>But — this is a CLM (causal language model).</h4>
+<p>The causal mask zeros out (or sets to $-\infty$) all positions $j > i$. At time step $t_3$, the query $q_3$ can only attend to keys $k_0, k_1, k_2, k_3$. Anything beyond that is masked.</p>
+</div>
+
+<div class="step">
+<span class="num">3</span>
+<h4>Restrict to indices 0 to 3.</h4>
+<div class="compute">visible row 3:  [0.94, 0.41, 2.26, 2.29]
+indices:         0     1     2     3</div>
+<p>Maximum is at index 3 (value 2.29).</p>
+</div>
+
+<div class="final"><span class="label">Q22 answer</span><span class="value"><em>i = 3</em></span></div>
+
+<div class="warn">
+<strong>The trap.</strong> Without the causal-mask reasoning, a naïve argmax over the full row would land on index 4 (value 3.92). But the question specifies CLM — you must apply the causal mask first. This is exactly the type of "did you read the setup carefully?" trick the exam loves.
+</div>
+</div>
+</details>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2 id="masks"><span class="num">§ 5 — Tier A</span>Causal mask &amp; attention pattern recognition.</h2>
+
+<div class="concept">
+<h4 style="margin-top:0">The causal mask, drawn as a matrix</h4>
+<p>In a causal (decoder) model at training time, token $i$ may only attend to tokens $j \leq i$. This is implemented by adding $-\infty$ to forbidden positions <em>before</em> softmax — so $\exp(-\infty) = 0$ and those positions get zero attention weight.</p>
+<p>Two equivalent representations you'll see on exams:</p>
+<table>
+<tr><th>"score-add" form</th><th>"weight" form</th></tr>
+<tr><td>0 in allowed positions, $-\infty$ in forbidden</td><td>1 in allowed positions, 0 in forbidden</td></tr>
+<tr><td>Added to $QK^\top$ before softmax</td><td>Element-wise multiplied with attention weights</td></tr>
+</table>
+<p>For $T = 4$, the score-add form is:</p>
+<div class="formula">$\begin{pmatrix} 0 & -\infty & -\infty & -\infty \\ 0 & 0 & -\infty & -\infty \\ 0 & 0 & 0 & -\infty \\ 0 & 0 & 0 & 0 \end{pmatrix}$</div>
+</div>
+
+<!-- Q: Aug 2025 Q3 -->
+<div class="q">
+<div class="q-head">
+  <span>Aug 2025 Q3 · MCQ</span>
+  <span class="marks">2 marks</span>
+</div>
+<div class="q-body">
+<p>A GPT model is trained using <strong>causal language modeling</strong>. During training, for a sequence of T = 4 tokens, which of the following correctly represents the <strong>attention mask matrix</strong> applied to the attention logits?</p>
+<p class="opt">$\begin{pmatrix} 0 & -\infty & -\infty & -\infty \\ 0 & 0 & -\infty & -\infty \\ 0 & 0 & 0 & -\infty \\ 0 & 0 & 0 & 0 \end{pmatrix}$</p>
+<p class="opt">$\begin{pmatrix} 0 & \infty & \infty & \infty \\ 0 & 0 & \infty & \infty \\ 0 & 0 & 0 & \infty \\ 0 & 0 & 0 & 0 \end{pmatrix}$</p>
+<p class="opt">$\begin{pmatrix} 1 & 0 & 0 & 0 \\ 1 & 1 & 0 & 0 \\ 1 & 1 & 1 & 0 \\ 1 & 1 & 1 & 1 \end{pmatrix}$</p>
+<p class="opt">$\begin{pmatrix} 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}$</p>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<p>The question says "attention mask matrix applied to <strong>attention logits</strong>" — that's the score-add form, before softmax. Allowed positions get 0 (no penalty), forbidden positions get $-\infty$ (knocked out by exp).</p>
+
+<table>
+<tr><th>option</th><th>verdict</th><th>why</th></tr>
+<tr><td>① lower-triangular zeros, $-\infty$ above</td><td>✓</td><td>Exactly the score-add form for causal mask.</td></tr>
+<tr><td>② $+\infty$ above the diagonal</td><td>✗</td><td>$+\infty$ would amplify forbidden positions, not block them.</td></tr>
+<tr><td>③ lower-triangular ones, zeros above</td><td>✗</td><td>This is the "weight" form, applied <em>after</em> softmax — wrong place for "applied to logits".</td></tr>
+<tr><td>④ upper-triangular ones</td><td>✗</td><td>Backwards — would let token 0 see the future and block the past.</td></tr>
+</table>
+
+<div class="final"><span class="label">final answer</span><span class="value"><em>option 1</em></span></div>
+
+<div class="warn">
+The "<strong>0/1</strong>" mask (option 3) and the "<strong>0/-∞</strong>" mask (option 1) both represent the same causal constraint, but they are applied at different points: option 3 multiplies attention <em>weights</em> after softmax, option 1 adds to <em>logits</em> before softmax. Read the question carefully — it specified "attention logits".
+</div>
+</div>
+</details>
+
+<!-- Q: Aug 2025 Q4 (visual pattern matching) -->
+<div class="q">
+<div class="q-head">
+  <span>Aug 2025 Q4 · MCQ</span>
+  <span class="marks">2 marks</span>
+</div>
+<div class="q-body">
+<p>Match the given attention masks with their corresponding variants of attention mechanisms. In each figure, the colored cells indicate positions where a query token ($Q_i$) attends to a key token ($K_j$), while the white cells represent positions that are not attended. Choose the correct option.</p>
+<p style="font-style:italic;color:var(--ink-muted)">[Original paper shows four 6×6 grids labeled (a), (b), (c), (d) with red/pink and white squares.]</p>
+<p class="opt">(a): Random Local Attention, (b): Strided Local Attention, (c): Sparse Block Attention, (d): Local + Global Attention</p>
+<p class="opt">(a): Strided Local Attention, (b): Local + Global Attention, (c): Random Local Attention, (d): Sparse Block Attention</p>
+<p class="opt">(a): Strided Local Attention, (b): Random Local Attention, (c): Local + Global Attention, (d): Sparse Block Attention</p>
+<p class="opt">(a): Sparse Block Attention, (b): Local + Global Attention, (c): Strided Local Attention, (d): Random Local Attention</p>
+</div>
+</div>
+
+<details class="sol"><summary>reveal</summary>
+<div class="sol-body">
+
+<p>To match these masks, learn each pattern's signature:</p>
+
+<table>
+<tr><th>variant</th><th>visual signature</th></tr>
+<tr><td><strong>Strided local</strong></td><td>Diagonal band only — every query attends to a fixed window around itself.</td></tr>
+<tr><td><strong>Local + Global</strong></td><td>Diagonal band <em>plus</em> a few full rows/columns (sentinel "global" tokens that attend to / are attended by everyone).</td></tr>
+<tr><td><strong>Random local</strong></td><td>Scattered, irregular — each query attends to a random subset of keys.</td></tr>
+<tr><td><strong>Sparse block</strong></td><td>Square sub-blocks of "all attend to all" within each block, blocks elsewhere are empty.</td></tr>
+</table>
+
+<p>The Aug 2025 image (which my notes show) had pattern (a) matching strided diagonal, (b) showing diagonal plus full top row (global token), (c) being a scattered random pattern, (d) being clear square blocks.</p>
+
+<div class="final"><span class="label">final answer</span><span class="value"><em>option 2</em></span></div>
+
+<div class="aside">If you can't see the image clearly: the diagonal-only pattern is always strided. Anything with a few "complete" rows or columns is local+global. Random looks visibly chaotic. Block patterns have obvious square zones.</div>
+</div>
+</details>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2 id="mha"><span class="num">§ 6 — Tier A · instructor stressed</span>MHA &nbsp;/ &nbsp;MQA &nbsp;/ &nbsp;GQA.</h2>
+
+<p>The instructor flagged this twice in revision but no PYQ asks a numerical here. Still — easy concept questions could appear, and it directly explains why KV cache is so expensive.</p>
+
+<div class="concept">
+<h4 style="margin-top:0">The trade-off in one sentence</h4>
+<p><strong>Each of these is just a different rule for how K and V are shared across query heads.</strong> MHA gives every head its own K and V (max performance, max memory). MQA shares <em>one</em> K, V across all heads (min memory, big quality drop). GQA splits the difference.</p>
+</div>
+
+<table>
+<tr><th>variant</th><th>K, V per head</th><th>KV cache cost</th><th>quality</th></tr>
+<tr><td><strong>MHA</strong> (Multi-Head Attention) — vanilla</td><td>each head has its own K, V</td><td>full ($H$ copies)</td><td>best</td></tr>
+<tr><td><strong>MQA</strong> (Multi-Query Attention)</td><td>one K, V shared by all $H$ heads</td><td>$1/H$ of MHA</td><td>noticeable drop, needs ~5% retraining</td></tr>
+<tr><td><strong>GQA</strong> (Grouped-Query Attention)</td><td>$G$ groups, each group of heads shares one K, V</td><td>$G/H$ of MHA</td><td>nearly MHA — sweet spot</td></tr>
+</table>
+
+<div class="concept">
+<h4 style="margin-top:0">A picture in your head</h4>
+<p>Imagine 8 query heads all running attention. In MHA, each head also gets its own copy of the keys and values — so memory holds 8 K-tensors and 8 V-tensors. In MQA, all 8 query heads use the <em>same</em> K and V — memory holds just 1 of each. In GQA with $G = 2$ groups of 4, heads 1–4 share one K, V; heads 5–8 share another K, V; memory holds 2 of each.</p>
+<p>The query side stays full-rank in all variants — that's not what you're saving. You're only deduplicating K and V.</p>
+</div>
+
+<div class="concept">
+<h4 style="margin-top:0">Why this matters for KV cache</h4>
+<p>From § 1, KV cache size scales with $H$ (number of heads). MQA collapses that to 1 head's worth. GQA cuts it to $G$ heads. So if your GPU is being eaten by KV cache (common in long-context inference), switching from MHA to GQA can quadruple your batch size or context window.</p>
+<p>This is exactly why production LLMs (LLaMA-2/3, Mistral, etc.) use GQA — KV cache pressure is the bottleneck for long generation.</p>
+</div>
+
+<div class="recipe">
+<h4 style="margin-top:0;color:var(--sage);font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase">recipe — recognising the variant in a question</h4>
+<ol>
+<li><strong>"All heads share one K and one V"</strong> → MQA</li>
+<li><strong>"Heads grouped, each group shares K and V"</strong> → GQA</li>
+<li><strong>"Each head has its own K, V"</strong> → MHA (vanilla)</li>
+<li>If asked about KV cache savings: $H \to 1$ for MQA (factor $H$), $H \to G$ for GQA (factor $H/G$).</li>
+<li>If asked about quality: MHA &gt; GQA &gt; MQA.</li>
+</ol>
+</div>
+
+<!-- =================================================== -->
+<hr class="fancy"/>
+<h2><span class="num">closing</span>What's left.</h2>
+
+<p>You've now covered the remaining Tier S items (KV cache + numerical PE was already in the PE notebook) and most of Tier A:</p>
+<ul>
+<li>✅ KV cache concept + numerical</li>
+<li>✅ Decoding strategies (4 questions across 3 papers)</li>
+<li>✅ Top-P computations (count, min-P, allowed-P)</li>
+<li>✅ Attention numerical extensions (recover-T, argmax-row, with the duplicate from Aug 25)</li>
+<li>✅ Causal mask matrix recognition + attention pattern matching</li>
+<li>✅ MHA / MQA / GQA primer</li>
+</ul>
+
+<p>For the next session (Tier B + C), the topics waiting are:</p>
+<ul>
+<li>WordPiece / BPE / SentencePiece mechanics — heavy in Dec 24 and Apr 25</li>
+<li>BERT applications ([CLS], NER, MLM)</li>
+<li>CLM / teacher forcing concepts (Dec 25 comprehension)</li>
+<li>Block attention numerical &amp; visual permutation grids — Apr 25 Q25–27, Aug 25 Q12–15</li>
+<li>Attention complexity formulas in detail (strided, sparse, flash specifics)</li>
+<li>C4 dataset filtering rules</li>
+<li>Scaling laws (Chinchilla)</li>
+<li>Param-counting variants (Dec 25 Q20)</li>
+</ul>
+
+<div class="aside" style="margin-top:48px">
+Sleep well. The concepts in these two notebooks plus the PE one cover &gt; 70% of the marks across all 5 PYQs. Tier B/C is bonus territory.
+</div>
+
+</div>
+</body>
+</html>

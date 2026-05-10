@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>03 — Linear Production Function</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-75">75% probability • 3/4 papers</span>
+    <span class="tier-tag">TIER 2</span>
+    <h1>03. Linear Production Function (Perfect Substitutes)</h1>
+    <p class="nav">Appears in P1·Q38, P2·Q3, P3·Q36</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Production functions you must know</h3>
+    <p>A production function tells you how output Q depends on inputs labour L and capital K. Three canonical forms turn up over and over:</p>
+
+    <h3>1) Linear (perfect substitutes)</h3>
+    <span class="formula">Q = aL + bK</span>
+    <p>One unit of capital can <em>always</em> be replaced by some <em>fixed</em> number of units of labour and output stays the same. The marginal rate of technical substitution (MRTS) is a constant: MRTS = a/b. Isoquants are straight lines.</p>
+    <p>Real-life flavour: two technologies that give the same output, e.g. typing on a typewriter vs typing on a computer — they're perfect substitutes only if there's one fixed exchange rate.</p>
+
+    <h3>2) Leontief (fixed proportions / perfect complements)</h3>
+    <span class="formula">Q = min(L/a, K/b)</span>
+    <p>Inputs <em>must</em> be used in a fixed ratio. Adding more of just one input does nothing. Isoquants are L-shaped.</p>
+    <p>Example: 1 driver per truck — a 2nd driver and 1 truck still moves only one truckload.</p>
+
+    <h3>3) Cobb–Douglas (smooth substitution)</h3>
+    <span class="formula">Q = A · L^α · K^β</span>
+    <p>Inputs are imperfect substitutes; MRTS depends on the input mix. Isoquants are smooth curves.</p>
+
+    <h3>How to recognise each from a sentence</h3>
+    <ul>
+      <li>"Inputs are used in fixed proportion / always need them together" → <strong>Leontief</strong>.</li>
+      <li>"You can always trade <em>x</em> units of L for <em>y</em> units of K and output stays the same" → <strong>Linear</strong> (constant MRTS).</li>
+      <li>"More of one input <em>helps</em> but at a diminishing rate" → <strong>Cobb-Douglas</strong>.</li>
+    </ul>
+
+    <div class="callout"><strong>Key giveaway in PYQ wording:</strong> the phrase "<em>always</em> trade three units of labour for one unit of capital" tells you MRTS is a fixed number (3) — that's a linear production function.</div>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <!-- P1 Q38 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Question 38</span>
+      <span>ID: 640653821328</span>
+      <span class="paper">P1 — 2024 Apr 28 (QDB2)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>A firm can always trade three units of labour for one unit of capital and still keep output constant. The production technology for this firm can most suitably represented by</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Cobb-Douglas production function</li>
+      <li><span class="letter">B.</span> Leontief production function</li>
+      <li class="correct"><span class="letter">C.</span> Linear production function</li>
+      <li><span class="letter">D.</span> None of these</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="opt-analysis wrong"><strong>A — Wrong.</strong> Cobb-Douglas has a <em>varying</em> MRTS, not a constant one. The trade-off would change as you change the mix.</div>
+        <div class="opt-analysis wrong"><strong>B — Wrong.</strong> Leontief means the inputs must be used in a fixed ratio — substitution is not possible at all.</div>
+        <div class="opt-analysis right"><strong>C — Correct.</strong> "Always trade 3 L for 1 K" means MRTS = 3 = constant. Constant MRTS ⇒ straight-line isoquants ⇒ linear production function. Q = (1/3)L + K (or equivalently 3K + L scaled), perfect substitutes.</div>
+        <div class="opt-analysis wrong"><strong>D — Wrong.</strong> C fits perfectly.</div>
+        <div class="answer-final">✅ Correct answer: C — Linear production function</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- P2 Q3 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Question 3</span>
+      <span>ID: 640653903024</span>
+      <span class="paper">P2 — 2024 Sep 01 (QDD3)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>A firm can always trade three units of labour for one unit of capital and still keep output constant. The production technology for this firm can most suitably represented by</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Cobb-Douglas production function</li>
+      <li><span class="letter">B.</span> Leontief production function</li>
+      <li class="correct"><span class="letter">C.</span> Linear production function</li>
+      <li><span class="letter">D.</span> None of these</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <p>Identical to P1 Q38.</p>
+        <div class="answer-final">✅ Correct answer: C — Linear production function</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- P3 Q36 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Question 36</span>
+      <span>ID: 6406531250151</span>
+      <span class="paper">P3 — 2025 Apr 13 (QIM2)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>A firm can always trade three units of labour for one unit of capital and still keep output constant. The production technology for this firm can most suitably be represented by</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Cobb-Douglas production function</li>
+      <li><span class="letter">B.</span> Leontief production function</li>
+      <li class="correct"><span class="letter">C.</span> Linear production function</li>
+      <li><span class="letter">D.</span> None</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <p>Same question. The constant trade-off rate is the giveaway for the linear/perfect-substitutes form.</p>
+        <div class="answer-final">✅ Correct answer: C — Linear production function</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

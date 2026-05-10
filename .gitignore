@@ -1,0 +1,12 @@
+# PDFs (copyrighted exam papers)
+*.pdf
+
+# Instructor transcripts
+LLM_END_TERM_PYQ/lastest_end_term_revision.txt
+
+# Backups & personal drafts
+*.bak
+bonus_marks_email.txt
+
+# OS
+.DS_Store

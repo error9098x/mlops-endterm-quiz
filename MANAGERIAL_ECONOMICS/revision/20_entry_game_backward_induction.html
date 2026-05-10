@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>20 — Entry Game (Backward Induction)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>20. Coke / Pepsi Entry Game — Backward Induction</h1>
+    <p class="nav">P3·Q17–18</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>The game tree</h3>
+    <span class="formula">Coke decides: In  →  Pepsi decides: A (Accommodate) → (10, 10)
+                                  F (Fight)        → (-5,  0)
+              Out                                  → (0,  20)</span>
+    <p>Payoffs are written as (Coke, Pepsi).</p>
+
+    <h3>Backward induction</h3>
+    <p>Solve from the last decision back to the first.</p>
+    <ol>
+      <li>At Pepsi's node (after "In"): A gives Pepsi 10 vs F gives 0. Pepsi plays <strong>A</strong>.</li>
+      <li>At Coke's node, anticipating Pepsi will play A: In gives 10 vs Out gives 0. Coke plays <strong>In</strong>.</li>
+    </ol>
+    <p>Subgame Perfect Equilibrium: <strong>(In, A)</strong> with payoffs (10, 10).</p>
+
+    <h3>Why the threat (Out, F) is not credible</h3>
+    <p>If Coke plays Out, Pepsi never moves — F is an off-path threat. (Out, F) is a Nash equilibrium of the normal form, but not subgame perfect, because if Coke deviated and entered, Pepsi would not actually fight (it's worse for Pepsi).</p>
+
+    <h3>Normal form &amp; multiplicity</h3>
+    <span class="formula">                Pepsi: A     Pepsi: F
+Coke: In        (10, 10)     (-5, 0)
+Coke: Out       (0, 20)      (0, 20)</span>
+    <p>Pure-strategy NE: (In, A) — both best-respond — and (Out, F) — Coke best-responds to F (0 &gt; −5); Pepsi indifferent between A and F when Coke plays Out (both give 20). Plus possible mixed NE.</p>
+    <p>So the game has more than one pure-strategy NE, and it CAN be converted to normal form. Both statements I and II in the PYQ are therefore wrong.</p>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> Consider the following Entry Game as discussed in the lecture. Here Coke has to decide whether it wants to enter the market (In) or to remain out (Out) whereas the incumbent (Pepsi) has to decide whether it will fight (F) or accommodate coke (A). [Tree shown: Coke → In/Out; if In then Pepsi → A:(10,10) or F:(-5,0); if Out: (0,20).]</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Statements I and II</span>
+      <span class="paper">P3·Q17 (6406531250132)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>Consider the following two statements about this game and choose the correct answer:</strong><br>
+      I. This game cannot be converted to a normal form game<br>
+      II. This game has only pure strategy Nash Equilibrium corresponding to the normal form game of this entry game</div>
+    <ul class="options">
+      <li><span class="letter">A.</span> Only I</li>
+      <li><span class="letter">B.</span> Only II</li>
+      <li><span class="letter">C.</span> Both I and II</li>
+      <li class="correct"><span class="letter">D.</span> None of these</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="opt-analysis wrong"><strong>I — FALSE.</strong> Any extensive-form game can be converted to a normal form by enumerating strategies (a strategy specifies an action at every information set).</div>
+        <div class="opt-analysis wrong"><strong>II — FALSE.</strong> The normal form has multiple pure NE: (In, A) and (Out, F). It also typically admits mixed NE. So "only [one] pure strategy NE" is incorrect.</div>
+        <div class="answer-final">✅ D — None of these (both statements are false)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Equilibrium by backward induction</span>
+      <span class="paper">P3·Q18 (6406531250133)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>What is not the equilibrium of this game by the technique of backward induction?</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> (In, A)</li>
+      <li class="correct"><span class="letter">B.</span> (Out, F)</li>
+      <li><span class="letter">C.</span> Both In, A &amp; Out, F</li>
+      <li><span class="letter">D.</span> None</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Backward induction picks (In, A) as the SPE.</div>
+        <div class="step">(Out, F) is a normal-form Nash but relies on Pepsi's non-credible threat to fight; it is NOT chosen by backward induction.</div>
+        <div class="answer-final">✅ B — (Out, F) is not the backward-induction equilibrium</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>17 — Bharat Airlines (Monopoly + 3rd-degree PD)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>17. Bharat Airlines — Monopoly &amp; Third-Degree Price Discrimination</h1>
+    <p class="nav">P2·Q33–42</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Part A — single-price monopoly</h3>
+    <span class="formula">Demand:  Q = 500 − P    ⇒  P = 500 − Q
+TC = 30,000 + 100·Q     ⇒  MC = 100, AVC = 100
+MR = 500 − 2Q
+MR = MC ⇒ 500 − 2Q = 100 ⇒ Q = 200
+P = 500 − 200 = 300
+Profit = (P − AVC)·Q − FC = (300 − 100)·200 − 30,000 = 10,000</span>
+
+    <h3>Part B — third-degree price discrimination</h3>
+    <p>Two consumer groups, each with its own demand:</p>
+    <span class="formula">Type A (business): Q_A = 260 − 0.4·P  ⇒  P_A = 650 − 2.5·Q_A
+Type B (students): Q_B = 240 − 0.6·P  ⇒  P_B = 400 − (5/3)·Q_B</span>
+    <p>Maximise each segment separately by setting MR_i = MC = 100.</p>
+    <span class="formula">MR_A = 650 − 5·Q_A = 100 ⇒ Q_A = 110, P_A = 375
+MR_B = 400 − (10/3)·Q_B = 100 ⇒ Q_B = 90, P_B = 250</span>
+
+    <h3>Aggregate (kinked) demand</h3>
+    <p>Type B's demand chokes off when P ≥ 400 (because Q_B = 240 − 0.6·400 = 0). So the market demand has a <strong>kink at P = 400</strong>:</p>
+    <ul>
+      <li>For P &gt; 400: only A buys, Q = 260 − 0.4P.</li>
+      <li>For P ≤ 400: both buy, Q = 500 − P.</li>
+    </ul>
+
+    <h3>Total profit and consumer surplus under PD</h3>
+    <span class="formula">π = (P_A − 100)·Q_A + (P_B − 100)·Q_B − FC
+  = 275·110 + 150·90 − 41,000
+  = 30,250 + 13,500 − 41,000 = 2,750
+
+CS_A = ½·(650 − 375)·110 = 15,125
+CS_B = ½·(400 − 250)·90  = 6,750
+CS_total = 21,875</span>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem A (verbatim):</strong> Bharat Airlines (BA) flies only one route: Delhi-Chennai. The demand for each flight is Q = 500 − P. BA's total cost of running each flight includes a fixed cost of 30000 and a variable cost of 100 per passenger.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Profit-max price (single price)</span>
+      <span class="paper">P2·Q33 (640653902990)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>What is the profit maximizing price that BA will charge?</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> 200</li>
+      <li class="correct"><span class="letter">B.</span> 300</li>
+      <li><span class="letter">C.</span> 400</li>
+      <li><span class="letter">D.</span> 500</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">MR = MC ⇒ 500 − 2Q = 100 ⇒ Q = 200; P = 500 − 200 = 300.</div>
+        <div class="answer-final">✅ B — $300</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Equilibrium passengers</span>
+      <span class="paper">P2·Q34 (640653902991)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>How many passengers will be on each flight in equilibrium?</strong></div>
+    <ul class="options">
+      <li class="correct"><span class="letter">A.</span> 200</li>
+      <li><span class="letter">B.</span> 300</li>
+      <li><span class="letter">C.</span> 400</li>
+      <li><span class="letter">D.</span> 500</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Q = 500 − P = 500 − 300 = 200.</div>
+        <div class="answer-final">✅ A — 200 passengers</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Profit per flight</span>
+      <span class="paper">P2·Q35 (640653902992)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>What is BA's profit for each flight?</strong></div>
+    <ul class="options">
+      <li class="correct"><span class="letter">A.</span> 10000</li>
+      <li><span class="letter">B.</span> 20000</li>
+      <li><span class="letter">C.</span> 30000</li>
+      <li><span class="letter">D.</span> 25000</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">π = (300 − 100)·200 − 30,000 = 40,000 − 30,000 = 10,000.</div>
+        <div class="answer-final">✅ A — $10,000</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Stem B -->
+  <div class="qstem"><strong>Comprehension stem B (verbatim):</strong> Now, suppose BA realizes that the fixed costs per flight are in fact 41000 instead of 30000. It also finds out that two different types of passengers fly to Chennai. Type A consists of business people with a demand of QA = 260 − 0.4P and type B consists of students with a demand of QB = 240 − 0.6P. BA decides to charge these two types different prices.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Where market demand has a kink</span>
+      <span class="paper">P2·Q36 (640653902993)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext"><strong>The market demand curve will have a kink at</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> P = 100</li>
+      <li><span class="letter">B.</span> P = 300</li>
+      <li><span class="letter">C.</span> P = 250</li>
+      <li class="correct"><span class="letter">D.</span> P = 400</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Type B's demand vanishes when QB = 0: 240 − 0.6P = 0 ⇒ P = 400. Above $400, only Type A buys; below, both do.</div>
+        <div class="answer-final">✅ D — kink at P = 400</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Price for students</span>
+      <span class="paper">P2·Q37 (640653902994)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">The price that BA charge the students is P_B = ___________</div>
+    <p class="accepted">Accepted Answer: 247 to 253</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">P_B(Q_B) = 400 − (5/3)Q_B ⇒ MR_B = 400 − (10/3)Q_B.</div>
+        <div class="step">MR_B = MC = 100 ⇒ (10/3)Q_B = 300 ⇒ Q_B = 90.</div>
+        <div class="step">P_B = 400 − (5/3)·90 = 400 − 150 = 250.</div>
+        <div class="answer-final">✅ P_B = $250</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Price for business</span>
+      <span class="paper">P2·Q38 (640653902995)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">The price that BA charge the business people is P_A = ___________</div>
+    <p class="accepted">Accepted Answer: 371 to 379</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">P_A(Q_A) = 650 − 2.5·Q_A ⇒ MR_A = 650 − 5·Q_A.</div>
+        <div class="step">MR_A = 100 ⇒ Q_A = 110.</div>
+        <div class="step">P_A = 650 − 2.5·110 = 650 − 275 = 375.</div>
+        <div class="answer-final">✅ P_A = $375</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Q_A</span>
+      <span class="paper">P2·Q39 (640653902996)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">Profit maximizing quantity for group A will be QA = ___________</div>
+    <p class="accepted">Accepted Answer: 109 to 111</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Found above: Q_A = 110.</div>
+        <div class="answer-final">✅ Q_A = 110</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Q_B</span>
+      <span class="paper">P2·Q40 (640653902997)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">Profit maximizing quantity for group B will be QB = ___________</div>
+    <p class="accepted">Accepted Answer: 89 to 91</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Found above: Q_B = 90.</div>
+        <div class="answer-final">✅ Q_B = 90</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Profit per flight</span>
+      <span class="paper">P2·Q41 (640653902998)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">The profit of BA for each flight will be Π = ___________</div>
+    <p class="accepted">Accepted Answer: 2722 to 2778</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">π = (375 − 100)·110 + (250 − 100)·90 − 41,000.</div>
+        <div class="step">= 275·110 + 150·90 − 41,000 = 30,250 + 13,500 − 41,000 = 2,750.</div>
+        <div class="answer-final">✅ π = $2,750</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Total consumer surplus</span>
+      <span class="paper">P2·Q42 (640653902999)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">What is the total consumer surplus? CS_total = ___________</div>
+    <p class="accepted">Accepted Answer: 21656 to 22094</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">CS_A = ½·(650 − 375)·110 = ½·275·110 = 15,125.</div>
+        <div class="step">CS_B = ½·(400 − 250)·90 = ½·150·90 = 6,750.</div>
+        <div class="step">CS_total = 15,125 + 6,750 = 21,875.</div>
+        <div class="answer-final">✅ CS_total = $21,875</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

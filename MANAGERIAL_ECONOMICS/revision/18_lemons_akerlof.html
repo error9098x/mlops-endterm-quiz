@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>18 — Akerlof Lemons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>18. Akerlof's Lemons (Used-Car Adverse Selection)</h1>
+    <p class="nav">P3·Q27–29</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Set-up</h3>
+    <ul>
+      <li>200 used cars, half "good" (high quality), half "bad" (lemons).</li>
+      <li>Sellers know their type; buyers don't.</li>
+      <li>Sellers' reservation prices: bad ≥ $500, good ≥ $1100.</li>
+      <li>Buyers' WTP if known: $600 for a lemon, $1700 for a good car.</li>
+    </ul>
+
+    <h3>Buyer's expected valuation under 50/50 belief</h3>
+    <span class="formula">E[V] = 0.5·600 + 0.5·1700 = 1150</span>
+
+    <h3>Equilibrium check at price = 1150</h3>
+    <ul>
+      <li>Bad-car sellers: 1150 ≥ 500 ⇒ sell. ✅</li>
+      <li>Good-car sellers: 1150 ≥ 1100 ⇒ sell. ✅ (just barely)</li>
+    </ul>
+    <p>Both types remain in the market, so the buyer's 50/50 belief is correct. <strong>Pooling equilibrium</strong> exists with all 200 cars trading at price 1150.</p>
+    <div class="callout">In the classic Akerlof story, good-car owners refuse to sell at the average price and the market unravels. Here the numbers are calibrated so that 1150 just exceeds the good-car reservation 1100 — so the market doesn't unravel.</div>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> In a market for old cars, there are 200 used cars for sale; half of these cars are good and half of them are lemons (the bad ones). Owners of lemons are willing to sell them for $500. Owners of good used cars are willing to sell them for prices above $1,100 but will keep them if the price is lower than $1,100. There are many potential buyers who are willing to pay $600 for a lemon and $1,700 for a good car. Buyers can't tell good cars from bad, but original owners know.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Expected valuation</span>
+      <span class="paper">P3·Q27 (6406531250142)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">The expected valuation of a car for a potential buyer will be (in $) ___________</div>
+    <p class="accepted">Accepted Answer: 1150</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">E[V] = 0.5·600 + 0.5·1700 = 300 + 850 = 1150.</div>
+        <div class="answer-final">✅ $1,150</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: What kind of cars sold</span>
+      <span class="paper">P3·Q28 (6406531250143)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext"><strong>In equilibrium, what kind of cars will be sold</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> All the good quality cars</li>
+      <li><span class="letter">B.</span> All the bad quality cars (Lemons)</li>
+      <li class="correct"><span class="letter">C.</span> All 200 cars</li>
+      <li><span class="letter">D.</span> Cannot answer</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">At the buyer's expected price of $1,150: lemon sellers (reservation $500) accept, good-car sellers (reservation $1,100) also accept since 1,150 ≥ 1,100.</div>
+        <div class="step">Both types stay in the market ⇒ buyer's 50/50 belief is correct ⇒ pooling equilibrium with all 200 cars trading.</div>
+        <div class="answer-final">✅ C — All 200 cars</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Equilibrium price</span>
+      <span class="paper">P3·Q29 (6406531250144)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 2.00</span>
+    </div>
+    <div class="qtext">What will be the equilibrium price at which the buyers will buy the cars (in $)? ___________</div>
+    <p class="accepted">Accepted Answer: 1150</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">The equilibrium price equals the buyer's expected valuation when both types sell, which is $1,150.</div>
+        <div class="answer-final">✅ $1,150</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

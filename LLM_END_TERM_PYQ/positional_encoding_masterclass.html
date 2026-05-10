@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Positional Encoding — Masterclass for LLM Endterm</title>
+
+<!-- KaTeX for math -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#161a22;
+    --panel2:#1c212d;
+    --ink:#e6e9ef;
+    --sub:#9aa3b2;
+    --acc:#7dd3fc;
+    --acc2:#a78bfa;
+    --warn:#fbbf24;
+    --good:#34d399;
+    --bad:#f87171;
+    --line:#2a313e;
+    --code:#0d1117;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;line-height:1.6;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+  h1{font-size:32px;margin:0 0 4px;letter-spacing:-0.5px}
+  h2{font-size:22px;margin:48px 0 14px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:8px}
+  h3{font-size:18px;margin:28px 0 10px;color:var(--acc2)}
+  h4{font-size:16px;margin:18px 0 8px;color:var(--ink)}
+  p{margin:10px 0}
+  .lede{color:var(--sub);font-size:15px;margin:0 0 8px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .panel.warn{border-left:4px solid var(--warn)}
+  .panel.good{border-left:4px solid var(--good)}
+  .panel.acc{border-left:4px solid var(--acc)}
+  .panel.acc2{border-left:4px solid var(--acc2)}
+  .panel.bad{border-left:4px solid var(--bad)}
+  .memorize{background:linear-gradient(135deg,#1f2937,#111827);border:1px solid #374151}
+  .memorize h3{color:var(--warn);margin-top:0}
+  .memorize ol{margin:8px 0 0 18px;padding:0}
+  .memorize li{margin:6px 0;font-size:15.5px}
+  code{background:var(--code);padding:2px 6px;border-radius:4px;font-family:"SF Mono",Menlo,monospace;font-size:14px;color:#f0c674}
+  pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;font-family:"SF Mono",Menlo,monospace;font-size:13.5px;color:#dcdcdc}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;vertical-align:top}
+  th{background:var(--panel2);font-weight:600;color:var(--acc)}
+  tr:hover td{background:#1a1f2a}
+  .tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:0.3px;margin-right:6px}
+  .tag.s{background:#7c2d12;color:#fed7aa}
+  .tag.a{background:#1e3a8a;color:#bfdbfe}
+  .tag.b{background:#365314;color:#bef264}
+  .tag.c{background:#3f3f46;color:#d4d4d8}
+  .qcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;margin:18px 0;overflow:hidden}
+  .qhead{padding:12px 16px;background:#222b3a;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .qhead .meta{font-size:12px;color:var(--sub);font-weight:500}
+  .qbody{padding:14px 18px}
+  .qbody .question{font-style:italic;color:#cbd5e1;border-left:3px solid var(--acc);padding-left:12px;margin:8px 0 14px}
+  .qbody .answer-box{background:#0a1f12;border:1px solid #14532d;border-radius:6px;padding:8px 12px;margin:10px 0;display:inline-block}
+  .qbody .answer-box::before{content:"Answer: ";color:var(--good);font-weight:600}
+  .step{margin:8px 0;padding-left:24px;position:relative}
+  .step::before{content:counter(steps);counter-increment:steps;position:absolute;left:0;top:2px;background:var(--acc);color:#000;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps{counter-reset:steps;margin:10px 0}
+  .why{color:var(--sub);font-size:13.5px;font-style:italic;margin:4px 0 0 26px;border-left:2px solid #475569;padding-left:10px}
+  .formula{background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:15px;text-align:center;overflow-x:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  @media (max-width:740px){.grid2{grid-template-columns:1fr}}
+  .arr{color:var(--acc);margin:0 6px}
+  .mark{background:#451a03;color:#fde68a;padding:1px 5px;border-radius:3px;font-size:14px}
+  .pill{display:inline-block;background:var(--panel);border:1px solid var(--line);padding:2px 9px;border-radius:14px;font-size:12px;color:var(--sub);margin-right:6px}
+  svg{display:block;margin:14px auto;max-width:100%}
+  .legend{display:flex;gap:14px;font-size:13px;color:var(--sub);justify-content:center;margin:6px 0}
+  .legend .swatch{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:middle;margin-right:5px}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .toc a{color:var(--acc);text-decoration:none;display:block;padding:3px 0;font-size:14px}
+  .toc a:hover{text-decoration:underline}
+  .toc strong{color:var(--ink)}
+  .small{font-size:13px;color:var(--sub)}
+  details{margin:8px 0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .compute{background:#0a0e14;border:1px dashed var(--line);padding:10px 14px;border-radius:6px;margin:8px 0;font-family:"SF Mono",Menlo,monospace;font-size:14px;line-height:1.7}
+  .heatcell{display:inline-block;width:26px;height:26px;text-align:center;font-size:11px;line-height:26px;margin:0;font-family:monospace;color:#000}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🎯 Positional Encoding — Masterclass</h1>
+<p class="lede">23 questions across 5 PYQs. This page covers the unique patterns first. Goal: 100% on PE-related questions.</p>
+
+<div class="panel memorize">
+<h3>⚡ MEMORIZE THESE 12 FACTS BEFORE EVERYTHING ELSE</h3>
+<ol>
+<li><strong>Without PE, transformer is permutation-invariant</strong> — "cat sat mat" looks same as "mat cat sat" because all tokens are processed in parallel.</li>
+<li><strong>APE needs $T$ vectors. RPE needs $2T-1$ vectors.</strong> (Distances span $-(T-1)$ to $+(T-1)$.)</li>
+<li><strong>Pairs with distance $d$ in length-$T$ sequence: $T - d$.</strong></li>
+<li><strong>Sinusoidal APE = fixed (NOT learnable). Adding more positions costs 0 new params.</strong></li>
+<li><strong>Learned APE crashes when input length > training length.</strong> No vector exists for unseen positions.</li>
+<li><strong>RoPE = rotation by angle $m\theta$ in 2D pairs.</strong> Inner product depends only on $j-i$ (relative). No new params for longer sequences.</li>
+<li><strong>ALiBi = $\text{score}_{ij} = Q_i K_j^\top - \alpha \,|i-j|$.</strong> Linear penalty, NO learnable params, BEST length extrapolation.</li>
+<li><strong>ALiBi slopes per head: $m_h = 1/2^h$</strong> for $h = 0, 1, 2, \dots$.</li>
+<li><strong>NoPE = no PE at all.</strong> Causal mask alone implicitly encodes order. Surprisingly competitive.</li>
+<li><strong>RoPE & ALiBi inject at the attention layer, every layer.</strong> APE injects only once at the input.</li>
+<li><strong>ALiBi is the ONLY method that modifies attention scores AFTER computing $QK^\top$.</strong></li>
+<li><strong>Length-extrapolation winner: ALiBi $\gg$ NoPE > T5 bias > RoPE > Sinusoidal > Learned APE.</strong></li>
+</ol>
+</div>
+
+<div class="toc">
+<strong>Table of contents</strong>
+<a href="#why">§1 — Why PE exists (the mental model)</a>
+<a href="#taxonomy">§2 — Taxonomy: where + what + how</a>
+<a href="#methods">§3 — The 7 methods explained (one card each)</a>
+<a href="#extrapolate">§4 — Length extrapolation: who wins and why</a>
+<a href="#patterns">§5 — Question patterns (unique ones only)</a>
+</div>
+
+<!-- ============================================================== -->
+<h2 id="why">§1 — Why PE exists: the mental model</h2>
+
+<p>Imagine you're a transformer. You receive a bag of tokens — but unlike an RNN, you process all of them <strong>simultaneously</strong>. There's no "first this, then that." So if I hand you the words <code>"cat"</code>, <code>"chased"</code>, <code>"mouse"</code>, you literally cannot tell whether the sentence is "cat chased mouse" or "mouse chased cat."</p>
+
+<p><strong>Positional encoding (PE) is how we hand you that ordering information.</strong> It's a vector (or a bias, or a rotation) that says "this token is at slot $i$" or "these two tokens are $k$ apart." Where you inject this info, what form it takes, and whether it's learnable — those are all design choices.</p>
+
+<div class="panel acc">
+<h4>The dot product is everything</h4>
+<p>Attention computes $\text{score}_{ij} = Q_i \cdot K_j^\top$. The score determines how much token $i$ pays attention to token $j$. Every PE method ultimately tries to make this score reflect <em>position</em>, either by:</p>
+<ul>
+<li><strong>Modifying $Q_i$ or $K_j$ before</strong> the dot product (APE, RoPE) — change the inputs, score updates naturally.</li>
+<li><strong>Adding/subtracting from the score after</strong> the dot product (T5 bias, ALiBi) — touch the score directly.</li>
+</ul>
+</div>
+
+<!-- ============================================================== -->
+<h2 id="taxonomy">§2 — Taxonomy: where, what, how</h2>
+
+<p>Three orthogonal dimensions you should keep in your head:</p>
+
+<table>
+<tr><th>Axis</th><th>Options</th><th>Why it matters</th></tr>
+<tr><td><strong>What is encoded</strong></td><td>Absolute position $i$ &nbsp;|&nbsp; Relative position $j-i$</td><td>Absolute fails to generalize; relative captures linguistic structure</td></tr>
+<tr><td><strong>Learnable?</strong></td><td>Fixed (formula) &nbsp;|&nbsp; Learnable (trained vector/scalar)</td><td>Learnable can crash beyond training length</td></tr>
+<tr><td><strong>Where injected</strong></td><td>Input layer (added to embedding) &nbsp;|&nbsp; Attention layer (modify $Q,K$ or score)</td><td>Per-layer injection generalizes better</td></tr>
+</table>
+
+<div class="panel">
+<h3>The 5×5 matrix view</h3>
+<table>
+<tr><th></th><th>Fixed</th><th>Learnable</th></tr>
+<tr><td><strong>Absolute</strong></td><td>Sinusoidal (Vaswani 2017)</td><td>BERT, GPT, BART, OPT</td></tr>
+<tr><td><strong>Relative</strong></td><td>Shaw, ALiBi</td><td>T5 bias, Transformer-XL, RoPE*</td></tr>
+</table>
+<p class="small">*RoPE is sometimes considered "fixed" since the rotation angles are not learned, but it's relative and applied at every layer.</p>
+</div>
+
+<!-- ============================================================== -->
+<h2 id="methods">§3 — The 7 methods (one card each)</h2>
+
+<!-- Sinusoidal -->
+<div class="panel acc2">
+<h3>① Sinusoidal APE — the original (Vaswani 2017)</h3>
+<p><strong>Idea:</strong> Each position $i$ gets a fixed vector $p_i$ of dimension $d_\text{model}$, computed from sines and cosines of varying frequencies. Add it to the token embedding at the input.</p>
+<div class="formula">$h_i = x_i + p_i,\quad p_i[2k] = \sin(i / 10000^{2k/d}),\quad p_i[2k+1] = \cos(i / 10000^{2k/d})$</div>
+<p><strong>Why sin/cos?</strong> They're bounded $\in[-1,1]$ (so values don't explode), unique per position (different frequency mix per slot), and — crucially — $p_{i+k}$ is a <em>linear function</em> of $p_i$. This linear-shift property lets the model learn relative-distance features through attention.</p>
+<p><strong>Trainable params:</strong> <span class="mark">0</span>. The formula is hardcoded.</p>
+<p><strong>Length extrapolation:</strong> Mediocre. Mathematically defined for any position, but in practice perplexity degrades fast past training length.</p>
+</div>
+
+<!-- Learned APE -->
+<div class="panel bad">
+<h3>② Learned APE — BERT, GPT, BART, OPT</h3>
+<p><strong>Idea:</strong> Same as sinusoidal in <em>placement</em> (added at input), but $p_i$ is a learnable vector — one per position slot.</p>
+<div class="formula">$h_i = x_i + p_i,\quad p_i \in \mathbb{R}^{d_\text{model}} \text{ trainable}$</div>
+<p><strong>Trainable params:</strong> $T_\text{max} \times d_\text{model}$.</p>
+<p><strong>The killer flaw:</strong> If you train on max length 512, you have learned vectors $p_0,\dots,p_{511}$. At inference, asking for position 600 — there's no vector. Model crashes / produces garbage. This is the famous <em>"crashes when input > train length"</em> failure mode.</p>
+<details><summary>Why does GPT-2's grammatical-acceptance test fail under shifts?</summary>
+<p>If you take a sentence and shift it by 100 positions, you're querying $p_{100},\dots,p_{107}$ instead of $p_0,\dots,p_7$. Those are <em>different</em> learned vectors, so the perplexity score changes — even though the linguistic content is identical. This proved learned APE is not truly position-relative-aware.</p>
+</details>
+</div>
+
+<!-- Shaw RPE -->
+<div class="panel">
+<h3>③ Shaw RPE (2018) — first real "relative" approach</h3>
+<p><strong>Idea:</strong> Stop adding to the input. Inject relative-distance info <em>at the attention layer</em>, by adding a relative-position term $R_{j-i}$ inside the key.</p>
+<div class="formula">$e_{ij} = x_i W_Q \,(x_j W_K + R_{j-i})^\top$</div>
+<p>$R_{j-i}$ is a fixed sinusoidal vector indexed by the relative distance. <strong>Clipping</strong>: if $|j-i| > k$, use $R_{\pm k}$ (saturate). This lets you handle longer sequences than training.</p>
+<p><strong>Why clip?</strong> Without clipping, you'd need a unique embedding for every possible distance. For a 1M-token corpus, that's infeasible. With clip-at-$k$, you only learn $2k+1$ buckets.</p>
+</div>
+
+<!-- T5 bias -->
+<div class="panel">
+<h3>④ T5 relative bias — the simplest possible idea</h3>
+<p><strong>Idea:</strong> Don't bother with vectors. Just add a <em>scalar bias</em> $b_{j-i}$ to the attention score directly.</p>
+<div class="formula">$e_{ij} = x_i W_Q W_K^\top x_j^\top + b_{j-i}$</div>
+<p>$b_{j-i}$ is a learnable scalar, shared across all heads and all layers. T5 also clips at distance 128. Far fewer parameters than Shaw or Transformer-XL.</p>
+</div>
+
+<!-- Transformer-XL -->
+<div class="panel">
+<h3>⑤ Transformer-XL — the 4-term decomposition</h3>
+<p>If you fully expand $(x_i + p_i) W_Q \cdot ((x_j + p_j) W_K)^\top$, you get four terms: word-word, word-pos, pos-word, pos-pos. Transformer-XL replaces the absolute $p$'s with relative $R$'s and learnable $u, v$:</p>
+<div class="formula">$e_{ij} = \underbrace{x_i W_Q W_K^\top x_j^\top}_{\text{word-word}} + \underbrace{x_i W_Q R_{j-i}^\top}_{\text{word-pos (rel.)}} + \underbrace{u\, W_K^\top x_j^\top}_{\text{pos-word (global)}} + \underbrace{v\, W_K^\top R_{j-i}^\top}_{\text{pos-pos (global×rel.)}}$</div>
+<p><strong>What's learnable:</strong> $u, v$ (vectors). $R_{j-i}$ is fixed sinusoidal.</p>
+<p><strong>Recognition tip:</strong> If you see <code>4 terms</code> with $u$ and $v$ instead of $p_i$ — that's Transformer-XL. The order is (q,k) + (q,R) + (u,k) + (v,R).</p>
+</div>
+
+<!-- RoPE -->
+<div class="panel acc">
+<h3>⑥ RoPE — Rotary Position Embedding (LLaMA, PaLM)</h3>
+<p><strong>Big idea:</strong> Instead of <em>adding</em> position info, <em>rotate</em> the query and key vectors by an angle proportional to position. Then the inner product naturally depends only on the difference of angles — i.e., relative position.</p>
+<p><strong>Mechanics:</strong> Split your $d$-dim embedding into $d/2$ pairs of 2D coordinates. For each pair $(x_1, x_2)$ at position $m$, rotate by $m\theta$:</p>
+<div class="formula">$\begin{pmatrix} x_1' \\ x_2' \end{pmatrix} = \begin{pmatrix} \cos m\theta & -\sin m\theta \\ \sin m\theta & \cos m\theta \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$</div>
+<p><strong>Why is this magical?</strong> If query at position $m$ is rotated by $m\theta$ and key at position $n$ is rotated by $n\theta$, their inner product equals what you'd get from an unrotated pair multiplied by a function of $(m-n)\theta$. Position info is encoded purely in the <em>angle</em>, not added separately.</p>
+<p><strong>Trainable params:</strong> <span class="mark">0</span>. Angles $\theta$ are formula-defined.</p>
+<p><strong>Length flexibility:</strong> Sequences 100 → 1000 require <strong>no new parameters</strong>. You just rotate by larger angles.</p>
+
+<!-- Tiny RoPE rotation visual -->
+<svg width="320" height="180" viewBox="0 0 320 180">
+  <!-- axes -->
+  <line x1="160" y1="20" x2="160" y2="160" stroke="#475569" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#475569" stroke-width="1"/>
+  <!-- original vector [4,0] -->
+  <line x1="160" y1="90" x2="240" y2="90" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#a1)"/>
+  <text x="245" y="95" fill="#fbbf24" font-size="13">[4,0]</text>
+  <!-- rotated 90 degrees -> [0,4] -->
+  <line x1="160" y1="90" x2="160" y2="30" stroke="#34d399" stroke-width="2.5" marker-end="url(#a2)"/>
+  <text x="166" y="35" fill="#34d399" font-size="13">[0,4]</text>
+  <!-- arc -->
+  <path d="M 200 90 A 40 40 0 0 0 160 50" fill="none" stroke="#7dd3fc" stroke-dasharray="3,3"/>
+  <text x="195" y="60" fill="#7dd3fc" font-size="12">90°</text>
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#fbbf24"/></marker>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#34d399"/></marker>
+  </defs>
+</svg>
+<p class="small" style="text-align:center">Rotating $[4,0]$ by 90° gives $[0,4]$. Magnitude preserved (still length 4), only angle changed.</p>
+</div>
+
+<!-- ALiBi -->
+<div class="panel good">
+<h3>⑦ ALiBi — Attention with Linear Biases</h3>
+<p><strong>Idea:</strong> Don't touch $Q$ or $K$ at all. After computing $QK^\top$, just subtract a linear penalty proportional to distance. Closer tokens kept; farther tokens demoted.</p>
+<div class="formula">$\text{score}_{ij} = Q_i K_j^\top - m_h \cdot |i - j|$</div>
+<p>$m_h$ is the slope for head $h$. Standard choice: $m_h = 1/2^h$ for $h = 0, 1, 2, \dots$. So head 0 has slope 1, head 1 has 0.5, head 2 has 0.25, etc.</p>
+<p><strong>Trainable params:</strong> <span class="mark">0</span>. Slopes are fixed by the schedule.</p>
+<p><strong>Why does it extrapolate so well?</strong> The bias function is the <em>same</em> at any sequence length — it doesn't care about absolute position, only distance. Trained on 512, evaluated at 16K? No problem, the formula keeps working.</p>
+<p><strong>The ONE method that modifies score AFTER $QK^\top$.</strong> RoPE rotates $Q,K$ before. APE adds at input. T5 also adds after, but T5 has learnable scalars; ALiBi has none.</p>
+</div>
+
+<!-- NoPE -->
+<div class="panel">
+<h3>⑧ NoPE — just don't bother</h3>
+<p>Surprising result: in autoregressive (causal) decoders, the <em>causal mask itself</em> implicitly tells the model token order. Token $i$ can only attend to tokens $\leq i$, so effectively position is encoded by "what you can see." Empirically, NoPE matches or beats sophisticated PE schemes on some benchmarks.</p>
+<p><strong>Trainable params:</strong> <span class="mark">0</span>. <strong>Property:</strong> Permutation-invariant in the bidirectional case (so this only works for decoder-only causal LMs).</p>
+</div>
+
+<!-- ============================================================== -->
+<h2 id="extrapolate">§4 — Length extrapolation: who wins and why</h2>
+
+<p>Train at 512 tokens. Evaluate at 1024, 2048, ..., 16K. Plot perplexity. Best methods stay flat; worst explode immediately.</p>
+
+<!-- A schematic chart -->
+<svg width="640" height="280" viewBox="0 0 640 280">
+  <!-- axes -->
+  <line x1="60" y1="240" x2="600" y2="240" stroke="#475569" stroke-width="1"/>
+  <line x1="60" y1="40" x2="60" y2="240" stroke="#475569" stroke-width="1"/>
+  <text x="330" y="270" text-anchor="middle" fill="#9aa3b2" font-size="13">Sequence length →</text>
+  <text x="20" y="140" fill="#9aa3b2" font-size="13" transform="rotate(-90 20 140)">Perplexity (lower=better)</text>
+  <!-- training boundary -->
+  <line x1="180" y1="40" x2="180" y2="240" stroke="#fbbf24" stroke-dasharray="4,4" stroke-width="1"/>
+  <text x="183" y="55" fill="#fbbf24" font-size="11">train length</text>
+  <!-- ALiBi: flat -->
+  <path d="M 60 200 Q 200 200 600 195" stroke="#34d399" stroke-width="2.5" fill="none"/>
+  <text x="610" y="195" fill="#34d399" font-size="12">ALiBi</text>
+  <!-- NoPE: slight rise -->
+  <path d="M 60 195 Q 300 200 600 175" stroke="#a78bfa" stroke-width="2.5" fill="none"/>
+  <text x="610" y="178" fill="#a78bfa" font-size="12">NoPE</text>
+  <!-- T5 bias: gentle rise -->
+  <path d="M 60 190 Q 280 195 600 145" stroke="#7dd3fc" stroke-width="2.5" fill="none"/>
+  <text x="610" y="148" fill="#7dd3fc" font-size="12">T5 bias</text>
+  <!-- RoPE: rises after training -->
+  <path d="M 60 198 L 180 200 Q 350 205 600 110" stroke="#fbbf24" stroke-width="2.5" fill="none"/>
+  <text x="610" y="113" fill="#fbbf24" font-size="12">RoPE</text>
+  <!-- Sinusoidal: explodes -->
+  <path d="M 60 200 L 180 198 Q 220 195 280 80 Q 350 70 600 60" stroke="#f87171" stroke-width="2.5" fill="none"/>
+  <text x="610" y="63" fill="#f87171" font-size="12">Sinusoidal</text>
+  <!-- Learned APE: cliff -->
+  <path d="M 60 205 L 180 195 L 195 80 L 250 50 L 600 45" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+  <text x="610" y="48" fill="#dc2626" font-size="12">Learned APE</text>
+</svg>
+
+<p class="small" style="text-align:center;color:var(--sub)">Schematic of the extrapolation experiment from the lecture (the actual paper shows similar shape).</p>
+
+<table>
+<tr><th>Rank</th><th>Method</th><th>Why</th></tr>
+<tr><td>🥇</td><td>ALiBi</td><td>Bias function is length-independent. Distance-based, not position-based.</td></tr>
+<tr><td>🥈</td><td>NoPE</td><td>Causal mask implicitly encodes order; nothing to break at longer lengths.</td></tr>
+<tr><td>🥉</td><td>T5 bias</td><td>Learned but clipped — same buckets work at any length.</td></tr>
+<tr><td>4</td><td>RoPE</td><td>Rotation works mathematically at any length, but trained frequencies degrade.</td></tr>
+<tr><td>5</td><td>Sinusoidal APE</td><td>Defined at any position but model didn't learn to use far positions.</td></tr>
+<tr><td>6</td><td>Learned APE</td><td>Hard wall: no learned vector for unseen positions.</td></tr>
+</table>
+
+<!-- ============================================================== -->
+<h2 id="patterns">§5 — Question patterns (unique only)</h2>
+
+<p class="lede">For each pattern: what to recognize, the concept it tests, the solution recipe, and a worked example. Skim the recipe — when you see the pattern in the exam, your eyes will jump to the right formula.</p>
+
+<!-- Pattern A -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern A — Match PE method to its property</span>
+  <span class="meta">Dec 2025 Q8 (3 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Match Column A (methods 1–5) with Column B (properties A–E)."</p>
+<p><strong>Concept being tested:</strong> Whether you've internalized each method's <em>defining</em> trait. Each property is a "fingerprint" of one method.</p>
+
+<h4>The 5 fingerprints to recognize instantly:</h4>
+<table>
+<tr><th>Phrase in property</th><th>Method</th></tr>
+<tr><td>"works at any length, bias proportional to distance"</td><td>ALiBi</td></tr>
+<tr><td>"fails at length 1024 if trained on 512, position embeddings never learned"</td><td>Learned APE</td></tr>
+<tr><td>"implicit rotation, attention depends only on $i-j$"</td><td>RoPE</td></tr>
+<tr><td>"fixed-size bank of distance embeddings, same distance → same embedding"</td><td>RPE / Shaw</td></tr>
+<tr><td>"permutation-invariant; "cat sat mat" = "mat cat sat""</td><td>NoPE</td></tr>
+</table>
+
+<div class="question">Q: Match 1.APE 2.RPE 3.RoPE 4.ALiBi 5.NoPE → properties A,B,C,D,E.</div>
+<div class="answer-box">1→B (APE fails past train length), 2→D (distance bank), 3→C (rotation, depends on $i-j$), 4→A (works any length, distance-prop bias), 5→E (permutation invariant)</div>
+</div>
+</div>
+
+<!-- Pattern B -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern B — Vector counts: APE vs RPE</span>
+  <span class="meta">Dec 2025 Q11, Q12 (2+2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "For sequence length $T$, how many APE vectors / RPE vectors / pairs at distance $d$?"</p>
+
+<h4>The three formulas (memorize):</h4>
+<div class="formula">$\text{APE vectors} = T \quad\quad \text{RPE vectors} = 2T - 1 \quad\quad \text{Pairs at distance } d = T - d$</div>
+
+<details><summary>Why $2T - 1$ for RPE?</summary>
+<p>Distances range from $-(T-1)$ (last token looking back to first) to $+(T-1)$ (first looking forward to last). Total values: $-(T-1), -(T-2), \dots, -1, 0, 1, \dots, T-1$ — that's $2T-1$ distinct integers.</p>
+</details>
+
+<details><summary>Why $T - d$ pairs at distance $d$?</summary>
+<p>For distance $+d$: the pairs $(0,d), (1,d+1), \dots, (T-1-d, T-1)$ — that's $T-d$ pairs. (For $|d|$, you'd double, but the question typically asks signed distance.)</p>
+</details>
+
+<div class="question">Q: $T=6$, how many attention pairs have distance $+1$?</div>
+<div class="answer-box">$T - 1 = 5$ — pairs (0,1), (1,2), (2,3), (3,4), (4,5)</div>
+
+<div class="question">Q: $T=6$, APE and RPE vector counts?</div>
+<div class="answer-box">APE = 6, RPE = $2 \cdot 6 - 1 = 11$</div>
+</div>
+</div>
+
+<!-- Pattern C -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern C — RPE matrix dimensions</span>
+  <span class="meta">Apr 2025 Q6 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "$E = X W_Q (X W_K + P_K)^\top$. What is the dimension of $P_K$?"</p>
+
+<p><strong>Concept:</strong> Match dimensions so the product makes sense. $X W_Q$ is $T \times d_\text{model}$. $X W_K + P_K$ must also be $T \times d_\text{model}$ for the addition to work. But there's a twist: in RPE, $P_K$ is <em>per pair</em> $(i,j)$, so it's actually a 3-D tensor.</p>
+
+<div class="compute">
+$X$ has shape: $T \times d_\text{model}$<br>
+$W_Q, W_K$ have shape: $d_\text{model} \times d_\text{model}$<br>
+$X W_Q$ has shape: $T \times d_\text{model}$<br>
+$X W_K$ has shape: $T \times d_\text{model}$<br>
+For RPE, each $(i,j)$ pair gets its own $p_{j-i}$ vector of length $d_\text{model}$.<br>
+So $P_K$ is indexed by both $i$ and $j$: shape <span class="mark">$T \times T \times d_\text{model}$</span>
+</div>
+
+<div class="answer-box">$T \times T \times d_\text{model}$</div>
+
+<p class="why">Sanity check: if you contract over the last axis, you get a $T \times T$ score matrix — exactly what $E$ should be.</p>
+</div>
+</div>
+
+<!-- Pattern D -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern D — Length extrapolation: which method works?</span>
+  <span class="meta">Apr 2025 Q7, Dec 2025 Q13</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Trained at 512, want 1024. Which PE allows this?" or "Which PE crashes?"</p>
+
+<p><strong>Concept:</strong> The crash happens for <em>learnable</em> position vectors that are indexed by absolute position. If position 600 was never seen, no vector exists. Fixed formulas don't crash because they're defined for all positions; whether they extrapolate <em>well</em> is a different (perplexity) question.</p>
+
+<table>
+<tr><th>Method</th><th>Crashes at length>train?</th><th>Why</th></tr>
+<tr><td>Learned APE (BERT, GPT)</td><td>YES — hard crash</td><td>No learned vector for unseen positions</td></tr>
+<tr><td>Sinusoidal APE</td><td>No (mathematically defined), but degrades</td><td>Formula works, but model didn't learn to use new ranges</td></tr>
+<tr><td>ALiBi</td><td>No, performs great</td><td>Distance-based, no absolute position</td></tr>
+<tr><td>RoPE</td><td>No, but degrades</td><td>Rotation defined at any angle</td></tr>
+<tr><td>T5 bias</td><td>No (clipped), works decently</td><td>Same buckets at any length</td></tr>
+</table>
+
+<div class="question">Q (Dec 25): A model with PE crashes when input length exceeds training max. Which is it?</div>
+<div class="answer-box">APE (learned)</div>
+
+<div class="question">Q (Apr 25): Trained at 512, want 1024. Which PE supports this?</div>
+<div class="answer-box">Fixed Sinusoidal Encoding (and ALiBi, T5 etc., but among the listed options)</div>
+</div>
+</div>
+
+<!-- Pattern E -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag a">TIER A</span>Pattern E — Sinusoidal property statements (T/F)</span>
+  <span class="meta">Apr 2025 Q8 (2 marks MSQ)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Select correct statements about sinusoidal positional encoding."</p>
+
+<h4>What's TRUE about sinusoidal:</h4>
+<ul>
+<li>✅ Produces unique encoding for each position (different sin/cos frequency mix)</li>
+<li>✅ Distance between positions $i$ and $i+1$ is independent of sequence length (formula is position-only)</li>
+<li>✅ Bounded values $\in [-1, 1]$ — no scale instability</li>
+<li>✅ Deterministic / fixed (NOT non-deterministic)</li>
+</ul>
+
+<h4>What's FALSE:</h4>
+<ul>
+<li>❌ "Non-deterministic" — it's a fixed formula</li>
+<li>❌ "Learnable" — it's NOT</li>
+<li>❌ "Increases with sequence length T" — values are bounded</li>
+</ul>
+</div>
+</div>
+
+<!-- Pattern F -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag a">TIER A</span>Pattern F — Sinusoidal: additional params for longer T?</span>
+  <span class="meta">Apr 2024 Q15 (3 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Increase context length from $T_1$ to $T_2$. How many additional learnable params?"</p>
+
+<p><strong>Concept:</strong> Sinusoidal APE has <em>zero</em> learnable parameters — all values come from a fixed sin/cos formula. So increasing $T$ adds zero new params.</p>
+
+<div class="answer-box">$0$ — sinusoidal APE is parameter-free</div>
+
+<p class="why">If the question said "learned APE", the answer would be $(T_2 - T_1) \cdot d_\text{model}$ — one new vector per new position. Trap: read carefully whether it's <em>fixed</em> or <em>learnable</em>.</p>
+</div>
+</div>
+
+<!-- Pattern G -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag a">TIER A</span>Pattern G — "Position info can be injected at the attention layer"</span>
+  <span class="meta">Apr 2024 Q4 (2 marks T/F)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Position information can be injected at the attention layer instead of the input embedding."</p>
+
+<div class="answer-box">TRUE</div>
+
+<p><strong>Concept:</strong> RPE methods (Shaw, T5, Transformer-XL, RoPE, ALiBi) all do exactly this. Only the original sinusoidal/learned APE add at the input. So the statement is unambiguously true.</p>
+</div>
+</div>
+
+<!-- Pattern H -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag b">TIER B</span>Pattern H — Transformer-XL formula recognition</span>
+  <span class="meta">Dec 2024 Q15 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> 4-term expansion of $e_{ij}$ involving $u, v$ vectors and $R_{j-i}$.</p>
+
+<p><strong>The correct expression (memorize this exact order):</strong></p>
+<div class="formula">$e_{ij} = x_i W_Q W_K^\top x_j^\top + x_i W_Q R_{j-i}^\top + u\, W_K^\top x_j^\top + v\, W_K^\top R_{j-i}^\top$</div>
+
+<p><strong>How to identify the right option:</strong></p>
+<ul>
+<li>Term 1: <code>x</code> on both sides (no $R$, no $u$, no $v$) — <em>word-word</em></li>
+<li>Term 2: $x_i$ on left, $R_{j-i}$ on right — <em>q-side relative</em>. Beware sign: $R_{j-i}$ not $R_{i-j}$.</li>
+<li>Term 3: $u$ on left, $x_j$ on right — $u$ is global query bias</li>
+<li>Term 4: $v$ on left, $R_{j-i}$ on right — $v$ is global key bias for relative</li>
+</ul>
+
+<p><strong>Quick elimination:</strong> If $u$ or $v$ are paired with the wrong sides (e.g., $u$ with $R$, $v$ with $x$), it's wrong.</p>
+</div>
+</div>
+
+<!-- Pattern I -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag b">TIER B</span>Pattern I — GPT-2 grammatical-acceptance test (concept)</span>
+  <span class="meta">Dec 2024 Q14 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Shift input position by $k$ units. Compare $k=0$ vs $k=400$."</p>
+
+<p><strong>Concept:</strong> Learned APE has different vectors at different absolute positions. Shifting the same sentence by 400 positions queries different learned vectors → different perplexity → degraded performance.</p>
+
+<div class="answer-box">$k=0$ performs <strong>better</strong> than $k=400$</div>
+
+<p class="why">This experiment is the empirical proof that learned APE encodes <em>absolute</em> position, not relative — exactly the limitation that motivated relative PE.</p>
+</div>
+</div>
+
+<!-- Pattern J -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern J — RoPE 2D rotation</span>
+  <span class="meta">Dec 2025 Q9 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "2D vector $[a, b]$ rotated by angle $\theta$ via RoPE. Resulting vector?"</p>
+
+<h4>Standard 2D rotation matrix:</h4>
+<div class="formula">$\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x\cos\theta - y\sin\theta \\ x\sin\theta + y\cos\theta \end{pmatrix}$</div>
+
+<h4>Cheat values for common angles:</h4>
+<table>
+<tr><th>θ</th><th>cos</th><th>sin</th></tr>
+<tr><td>0°</td><td>1</td><td>0</td></tr>
+<tr><td>90°</td><td>0</td><td>1</td></tr>
+<tr><td>180°</td><td>-1</td><td>0</td></tr>
+<tr><td>270°</td><td>0</td><td>-1</td></tr>
+</table>
+
+<div class="question">Q: Rotate $[4, 0]$ by 90°.</div>
+<div class="compute">
+$x' = 4 \cdot \cos 90° - 0 \cdot \sin 90° = 4 \cdot 0 - 0 \cdot 1 = 0$<br>
+$y' = 4 \cdot \sin 90° + 0 \cdot \cos 90° = 4 \cdot 1 + 0 \cdot 0 = 4$
+</div>
+<div class="answer-box">$[0, 4]$</div>
+
+<p class="why">Magnitude preserved (still length 4). Only direction changed. This is the whole magic of RoPE: position info lives in <em>angles</em>, not in added vectors.</p>
+</div>
+</div>
+
+<!-- Pattern K -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern K — RoPE: longer sequences require...</span>
+  <span class="meta">Dec 2025 Q10 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Increase sequence length 100 → 1000. RoPE requires:"</p>
+
+<div class="answer-box">No new parameters</div>
+
+<p><strong>Concept:</strong> RoPE has zero learnable position params to begin with. Increasing sequence length just means rotating by larger angles — the formula is defined for any $m$. No new embedding matrix, no new RPE bank — nothing.</p>
+</div>
+</div>
+
+<!-- Pattern L -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern L — ALiBi formula recognition</span>
+  <span class="meta">Dec 2025 Q14 (3 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "If unmodified attention score is $Q_i K_j^\top$, ALiBi changes it to:"</p>
+
+<div class="formula">$Q_i K_j^\top - \alpha \, |i - j|$</div>
+
+<h4>How to eliminate distractor options:</h4>
+<ul>
+<li>❌ "+ bias_i" or "+ β(i+j)" — ALiBi uses <em>absolute distance</em>, not sums or learnable additive biases</li>
+<li>❌ "× γ^{|i-j|}" — multiplicative; ALiBi is additive</li>
+<li>❌ "+ α|i-j|" with positive sign — ALiBi <strong>subtracts</strong>; far tokens should be demoted</li>
+</ul>
+
+<div class="answer-box">$Q_i K_j^\top - \alpha |i-j|$</div>
+
+<p class="why">Negative sign is the key: distance penalty <em>reduces</em> attention to far tokens.</p>
+</div>
+</div>
+
+<!-- Pattern M -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern M — "Which methods modify scores AFTER computing $QK^\top$?"</span>
+  <span class="meta">Dec 2025 Q16 (2 marks MSQ)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> Asks which methods touch the attention <em>score</em> directly (post dot product), vs which alter $Q$ or $K$ before.</p>
+
+<table>
+<tr><th>Method</th><th>When applied</th></tr>
+<tr><td>APE (sinusoidal/learned)</td><td>Before everything — added to embedding at input</td></tr>
+<tr><td>RoPE</td><td>Before $QK^\top$ — rotates $Q$ and $K$</td></tr>
+<tr><td>Shaw RPE</td><td>Inside $QK^\top$ — modifies $K$ via $R_{j-i}$</td></tr>
+<tr><td><strong>ALiBi</strong></td><td><strong>After $QK^\top$</strong> — subtracts bias from score</td></tr>
+<tr><td>T5 bias</td><td>After $QK^\top$ — adds learnable scalar to score</td></tr>
+</table>
+
+<p>So strictly the "after $QK^\top$" methods are <strong>ALiBi</strong> and <strong>T5 bias</strong>. The Dec 25 question listed only ALiBi among the options (RoPE, APE, ALiBi, None) — so the answer is ALiBi.</p>
+
+<div class="answer-box">ALiBi (only one among given options)</div>
+</div>
+</div>
+
+<!-- Pattern N -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag a">TIER A</span>Pattern N — Clipping in RPE (statements)</span>
+  <span class="meta">Aug 2025 Q7 (3 marks MSQ)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "Statements about clipping in relative position embeddings."</p>
+
+<h4>What's TRUE about clipping:</h4>
+<ul>
+<li>✅ "Maps very large distances to a fixed maximum"</li>
+<li>✅ "Without clipping, would need an embedding for every possible distance — infeasible for long sequences"</li>
+<li>✅ "Introduces an upper bound $k$; all distances > $k$ map to the same index"</li>
+</ul>
+
+<h4>What's FALSE:</h4>
+<ul>
+<li>❌ "Clipping increases precision for large distances" — opposite! Clipping <em>loses</em> precision past $k$ (all far distances map to same bucket).</li>
+</ul>
+
+<p class="why">Clipping is a <em>compression</em> technique: lose far-distance precision in exchange for length generalization. Both T5 and Transformer-XL/Shaw use it (T5 at 128, others at user-chosen $k$).</p>
+</div>
+</div>
+
+<!-- Pattern O -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern O — Naive RPE numerical (compute $h_i$)</span>
+  <span class="meta">Aug 2025 Q19 (3 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> Token embeddings $X$ given, position embedding $p_{j-i}$ given as a function of $j-i$. "Compute $h_i$ for token at index $i$. Submit sum of elements."</p>
+
+<h4>The formula:</h4>
+<div class="formula">$h_i = x_i + \sum_{j=0}^{T-1} p_{j-i}$</div>
+
+<p><strong>Recipe:</strong></p>
+<div class="steps">
+<div class="step">List all relative distances $j - i$ for $j = 0, 1, \dots, T-1$. For token at index $i$, that's $-i, -i+1, \dots, T-1-i$.</div>
+<div class="step">For each $j-i$, look up $p_{j-i}$ from the formula given (e.g., $p_d = [d/5]\times d_\text{model}$).</div>
+<div class="step">Sum all the $p$'s vectors → call it $S$. Add to $x_i$ → that's $h_i$.</div>
+<div class="step">Sum the elements of $h_i$ to get the final scalar.</div>
+</div>
+
+<h4>Worked: Aug 25 Q19. T=6, d=4, token "models" at i=1.</h4>
+<div class="compute">
+$x_1 = [2, 2, 2, 2]$ (given by problem: row $i+1$ broadcast)<br>
+Distances $j-1$ for $j=0..5$: $-1, 0, 1, 2, 3, 4$<br>
+$p_d = [d/5, d/5, d/5, d/5]$<br>
+$\sum p_{j-1}$ per dim $= (-1 + 0 + 1 + 2 + 3 + 4)/5 = 9/5 = 1.8$ (each of 4 dims)<br>
+$h_1 = [2+1.8, 2+1.8, 2+1.8, 2+1.8] = [3.8, 3.8, 3.8, 3.8]$<br>
+Sum $= 4 \times 3.8 = 15.2$
+</div>
+<div class="answer-box">15.2</div>
+</div>
+</div>
+
+<!-- Pattern P -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag a">TIER A</span>Pattern P — Relative position vector for a given token</span>
+  <span class="meta">Aug 2025 Q17 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> "For token at position $i$, list relative positions $(j - i)$ to all other tokens."</p>
+
+<p><strong>Recipe:</strong> for $j = 0, 1, \dots, T-1$, compute $j - i$. Result is a vector of length $T$.</p>
+
+<div class="question">Q: Token "sometimes" at $i=2$, $T=6$. Relative positions?</div>
+<div class="compute">
+$j=0: 0-2 = -2$<br>
+$j=1: 1-2 = -1$<br>
+$j=2: 2-2 = 0$<br>
+$j=3: 3-2 = 1$<br>
+$j=4: 4-2 = 2$<br>
+$j=5: 5-2 = 3$
+</div>
+<div class="answer-box">$(-2, -1, 0, 1, 2, 3)$</div>
+</div>
+</div>
+
+<!-- Pattern Q -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag a">TIER A</span>Pattern Q — Compute $p_{j-i}$ from formula</span>
+  <span class="meta">Aug 2025 Q18 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> Given $p_d = f(d) \cdot \mathbf{1}_{d_\text{model}}$, compute $p$ for specific tokens.</p>
+
+<div class="question">Q: $p_{j-i}$ for current "big" ($i=4$) and other "small" ($j=0$). Formula: $p_d = [d/5, d/5, d/5, d/5]$.</div>
+<div class="compute">
+$d = j - i = 0 - 4 = -4$<br>
+$p_{-4} = [-4/5, -4/5, -4/5, -4/5] = [-0.8, -0.8, -0.8, -0.8]$
+</div>
+<div class="answer-box">$[-0.8, -0.8, -0.8, -0.8]$</div>
+</div>
+</div>
+
+<!-- Pattern R -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern R — Shaw RPE numerical: compute $e_{ij}$</span>
+  <span class="meta">Aug 2025 Q20 (2 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> $e_{ij} = x_i W_Q (x_j W_K + p_{j-i})^\top$, often with $W_Q = I, W_K = c \cdot I$ (identity scaling) to simplify.</p>
+
+<h4>Recipe (with $W_Q = I, W_K = 2I$):</h4>
+<div class="steps">
+<div class="step">$x_i W_Q = x_i$ (identity does nothing)</div>
+<div class="step">$x_j W_K = 2 x_j$ (scalar multiplication)</div>
+<div class="step">Add $p_{j-i}$ from the previous pattern</div>
+<div class="step">Dot product with $x_i$</div>
+</div>
+
+<h4>Worked (Aug 25 Q20):</h4>
+<div class="compute">
+$x_i = [5, 5, 5, 5]$ (token "big" at i=4: row 5 broadcast)<br>
+$x_j = [1, 1, 1, 1]$ (token "small" at j=0: row 1 broadcast)<br>
+$x_j W_K = [2, 2, 2, 2]$<br>
+$p_{j-i} = p_{-4} = [-0.8, -0.8, -0.8, -0.8]$ (from Pattern Q)<br>
+Inside the parentheses: $[2 - 0.8, 2 - 0.8, 2 - 0.8, 2 - 0.8] = [1.2, 1.2, 1.2, 1.2]$<br>
+$e_{ij} = [5,5,5,5] \cdot [1.2, 1.2, 1.2, 1.2]^\top = 4 \times (5 \times 1.2) = 4 \times 6 = 24$
+</div>
+<div class="answer-box">24 (accepted: 23.7–24.3)</div>
+</div>
+</div>
+
+<!-- Pattern S -->
+<div class="qcard">
+<div class="qhead">
+  <span><span class="tag s">TIER S</span>Pattern S — ALiBi numerical: compute $e_{ij}$ for head $h$</span>
+  <span class="meta">Aug 2025 Q21 (3 marks)</span>
+</div>
+<div class="qbody">
+<p><strong>Recognition:</strong> Same setup as Shaw, but PE replaced by ALiBi linear bias.</p>
+
+<div class="formula">$e_{ij} = x_i W_Q (x_j W_K)^\top + m_h \cdot (j - i),\quad m_h = \frac{1}{2^h}$</div>
+
+<h4>Recipe (with $W_Q = I, W_K = 2I$, head $h$):</h4>
+<div class="steps">
+<div class="step">Compute the unbiased dot product: $x_i \cdot (2 x_j)$</div>
+<div class="step">Compute the slope $m_h = 1/2^h$ for the given head</div>
+<div class="step">Compute the signed distance $(j - i)$ — note: signed, not absolute!</div>
+<div class="step">Add $m_h \cdot (j - i)$ to the dot product</div>
+</div>
+
+<h4>Worked (Aug 25 Q21, head $h=2$):</h4>
+<div class="compute">
+$x_i = [5, 5, 5, 5]$ (big, i=4)<br>
+$x_j = [1, 1, 1, 1]$ (small, j=0)<br>
+$x_j W_K = [2, 2, 2, 2]$<br>
+Dot product: $[5,5,5,5] \cdot [2,2,2,2] = 4 \times 10 = 40$<br>
+$m_h = 1/2^2 = 0.25$<br>
+$(j - i) = 0 - 4 = -4$<br>
+ALiBi term: $0.25 \times (-4) = -1$<br>
+$e_{ij} = 40 + (-1) = 39$
+</div>
+<div class="answer-box">39</div>
+
+<p class="why"><strong>Trap to avoid:</strong> Some sources write ALiBi as $-\alpha|i-j|$ (always negative). The Aug 25 problem statement uses $+ m_h(j-i)$ (signed). Check the problem's exact formula. Either way, in this case $j-i = -4$ so ALiBi reduces the score (correct behavior — far tokens demoted).</p>
+</div>
+</div>
+
+<!-- ============================================================== -->
+<h2>🎓 Final practice rituals</h2>
+
+<div class="panel acc">
+<h3>Before exam: 10-minute self-test</h3>
+<ol>
+<li>Recite the 12 facts from memory.</li>
+<li>Draw the 5×5 taxonomy table from memory (axes: absolute/relative × fixed/learnable).</li>
+<li>Write the ALiBi formula with $m_h = 1/2^h$.</li>
+<li>Rotate $[3, 0]$ by 180° via RoPE. Should get $[-3, 0]$.</li>
+<li>For $T=10$, how many APE vectors? RPE? Pairs at distance 4? <em>(10, 19, 6)</em></li>
+<li>Which is the only PE that modifies score AFTER $QK^\top$ among ALiBi/RoPE/APE? <em>(ALiBi)</em></li>
+<li>Which PE crashes when input length exceeds training length? <em>(Learned APE)</em></li>
+<li>Which PE has the best length extrapolation? <em>(ALiBi)</em></li>
+</ol>
+</div>
+
+<div class="panel warn">
+<h3>Common traps to avoid</h3>
+<ul>
+<li><strong>Sign confusion in ALiBi:</strong> the bias <em>reduces</em> score for far tokens. The formula uses $-|i-j|$ or $+m_h(j-i)$ depending on convention.</li>
+<li><strong>Sinusoidal vs Learned APE:</strong> sinusoidal has 0 params; learned has $T \times d$ params. They behave very differently.</li>
+<li><strong>$R_{j-i}$ vs $R_{i-j}$:</strong> direction matters; Transformer-XL uses $R_{j-i}$ (distance from query to key).</li>
+<li><strong>RoPE rotation matrix:</strong> $\sin\theta$ in lower-left is $+\sin\theta$, not $-\sin\theta$. The minus is in the upper-right.</li>
+<li><strong>Inclusive vs exclusive distance counts:</strong> "pairs with distance $+1$ in $T=6$" = 5 (not 6).</li>
+<li><strong>Per-head ALiBi slopes:</strong> different $m_h$ per head. Read which head the question asks about.</li>
+</ul>
+</div>
+
+<p style="margin-top:48px;color:var(--sub);font-size:13px;text-align:center">When you've digested this page, ask for the next masterclass: <strong>Attention Complexity & Sparse / Block / Flash Attention</strong> (the other ~20 question topic).</p>
+
+</div>
+</body>
+</html>

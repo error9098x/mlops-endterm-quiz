@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>09 — Insurance Screening (Driving Record)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-50">50% probability • 2/4 papers</span>
+    <span class="tier-tag">TIER 3</span>
+    <h1>09. Insurance — Screening via Driving Record</h1>
+    <p class="nav">Appears in P1·Q45, P2·Q8</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Signaling vs Screening</h3>
+    <p>Both are responses to <em>asymmetric information</em>, but they differ in <strong>who moves first</strong>:</p>
+    <ul>
+      <li><strong>Signaling</strong> — the <em>informed</em> party (who knows their type) chooses an observable action that costs more for low-types than high-types. Example: a job applicant earning a degree to signal ability.</li>
+      <li><strong>Screening</strong> — the <em>uninformed</em> party (insurer, employer) offers a menu or imposes a test/observable so the informed types <em>self-select</em> into different contracts. Example: insurance offering a no-claim bonus that risky drivers won't take, or using observed records as a proxy for type.</li>
+    </ul>
+
+    <h3>When does an observable serve as a screening device?</h3>
+    <p>For an observable like a driving record to function as a screening device, it must be <strong>correlated with the underlying type</strong> the insurer can't see. If everyone, regardless of their underlying riskiness, ends up with the <em>same</em> driving record, the record carries no information and can't separate types.</p>
+
+    <h3>Key reasoning for the question</h3>
+    <p>If <em>bad drivers can usually avoid being ticketed</em> (e.g. by using radar detectors, spotting cops, paying fines off-record), then driving records of bad drivers will look the same as records of good drivers. The record stops being a reliable signal of type — so insurers <strong>can't use it as a screening device</strong> anymore.</p>
+
+    <div class="callout"><strong>Trap option:</strong> "use one's driving record as a signal" sounds plausible but signaling is done by the informed party, not the insurer. The insurer's tool is screening — and even that is broken in this scenario.</div>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <!-- P1 Q45 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Question 45</span>
+      <span>ID: 640653821335</span>
+      <span class="paper">P1 — 2024 Apr 28 (QDB2)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>If bad drivers can usually avoid being ticketed by the police, then insurance companies will</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> use one's driving record as a signal</li>
+      <li><span class="letter">B.</span> use one's driving record as a screening device</li>
+      <li class="correct"><span class="letter">C.</span> not be able to use one's driving record as a screening device</li>
+      <li><span class="letter">D.</span> request driving records directly from the police and not from the individual applicant</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="opt-analysis wrong"><strong>A — Wrong.</strong> Signaling is done by the informed party. The insurer is the uninformed party here.</div>
+        <div class="opt-analysis wrong"><strong>B — Wrong.</strong> Screening requires the observable to actually correlate with type. If bad drivers avoid tickets, that correlation breaks.</div>
+        <div class="opt-analysis right"><strong>C — Correct.</strong> When the supposed indicator (driving record) no longer separates good from bad drivers, it cannot function as a screening device.</div>
+        <div class="opt-analysis wrong"><strong>D — Wrong.</strong> Source doesn't matter — the record itself carries no information either way.</div>
+        <div class="answer-final">✅ Correct answer: C</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- P2 Q8 -->
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Question 8</span>
+      <span>ID: 640653903029</span>
+      <span class="paper">P2 — 2024 Sep 01 (QDD3)</span>
+      <span class="qtype">MCQ</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext"><strong>If bad drivers can usually avoid being ticketed by the police, then insurance companies will</strong></div>
+    <ul class="options">
+      <li><span class="letter">A.</span> use one's driving record as a signal</li>
+      <li><span class="letter">B.</span> use one's driving record as a screening device</li>
+      <li class="correct"><span class="letter">C.</span> not be able to use one's driving record as a screening device</li>
+      <li><span class="letter">D.</span> request driving records directly from the police and not from the individual applicant</li>
+    </ul>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <p>Identical to P1 Q45.</p>
+        <div class="answer-final">✅ Correct answer: C</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>

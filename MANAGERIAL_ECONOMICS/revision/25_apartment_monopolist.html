@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>25 — Apartment Monopolist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="topic-header">
+    <p class="nav"><a href="index.html">← All Topics</a></p>
+    <span class="prob-badge prob-25">25% probability • 1/4 papers</span>
+    <span class="tier-tag">TIER 4</span>
+    <h1>25. Apartment Monopolist (60 vs 40 Apartments)</h1>
+    <p class="nav">P4·Q41–44</p>
+  </header>
+
+  <section class="concept">
+    <h2>📘 Concept (from scratch)</h2>
+
+    <h3>Monopoly with a capacity constraint</h3>
+    <p>Demand D(p) = 100 − 2p. The marginal cost of renting an already-built apartment is essentially zero. So an unconstrained monopolist sets MR = 0:</p>
+    <span class="formula">P(Q) = (100 − Q)/2 = 50 − Q/2
+TR    = 50Q − Q²/2 ⇒ MR = 50 − Q
+MR = 0 ⇒ Q* = 50, P* = 25</span>
+    <p>If capacity ≥ 50, this unconstrained optimum applies. If capacity &lt; 50, the constraint binds: the monopolist rents <em>all</em> the available units and charges the highest price that clears them.</p>
+
+    <h3>Comparison</h3>
+    <span class="formula">Capacity 60: 50 ≤ 60, no bind ⇒ Q = 50, P = 25
+Capacity 40: 50 &gt; 40, binds   ⇒ Q = 40, P solves 40 = 100 − 2P ⇒ P = 30</span>
+  </section>
+
+  <h2 class="questions-header">📝 Questions from PYQs</h2>
+
+  <div class="qstem"><strong>Comprehension stem (verbatim):</strong> Recall the example of apartments' market discussed in the week 1. Suppose the demand curve faced by a monopolist apartment owner who has 60 apartments is D(p) = 100 − 2p.</div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Monopoly price (60 apts)</span>
+      <span class="paper">P4·Q41 (6406531433916)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">What price would this monopolist will set? ___________</div>
+    <p class="accepted">Accepted Answer: 25</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Unconstrained Q* = 50 (since 50 ≤ 60 capacity); P* = 50 − 50/2 = 25.</div>
+        <div class="answer-final">✅ P = 25</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Apartments rented (60 apts)</span>
+      <span class="paper">P4·Q42 (6406531433917)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">How many apartments will he offer for rent? ___________</div>
+    <p class="accepted">Accepted Answer: 50</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Q = 100 − 2·25 = 50.</div>
+        <div class="answer-final">✅ 50 apartments</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Price if 40 apartments</span>
+      <span class="paper">P4·Q43 (6406531433918)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">What price would he set if he had 40 apartments? ___________</div>
+    <p class="accepted">Accepted Answer: 30</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">Capacity binds: rent all 40. 40 = 100 − 2P ⇒ P = 30.</div>
+        <div class="answer-final">✅ P = 30</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qmeta">
+      <span class="qid">Sub-Q: Apartments rented (40 apts)</span>
+      <span class="paper">P4·Q44 (6406531433919)</span>
+      <span class="qtype">SA — numeric</span>
+      <span>Marks: 1.00</span>
+    </div>
+    <div class="qtext">How many would he rent if he had 40 apartments? ___________</div>
+    <p class="accepted">Accepted Answer: 40</p>
+    <details class="solution">
+      <summary>Show solution</summary>
+      <div class="solution-body">
+        <div class="step">All 40 — at P = 30 demand is exactly 40, capacity binds.</div>
+        <div class="answer-final">✅ 40 apartments</div>
+      </div>
+    </details>
+  </div>
+
+</div>
+</body>
+</html>
